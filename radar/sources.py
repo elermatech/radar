@@ -36,7 +36,7 @@ def parse_adzuna(data):
             for x in data.get("results", []) if _adzuna_in_england(x)]
 
 def adzuna(cfg):
-    app_id, key = os.getenv("ADZUNA_APP_ID"), os.getenv("ADZUNA_APP_KEY")
+    app_id, key = (os.getenv(n, "").strip() for n in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY"))
     if not (app_id and key):
         raise RuntimeError("ADZUNA_APP_ID / ADZUNA_APP_KEY missing")
     s, a = cfg["search"], cfg["adzuna"]
