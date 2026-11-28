@@ -25,6 +25,16 @@ class T(unittest.TestCase):
         self.assertEqual(shown(job("a", "Economics Teacher | Secondary School in Newham", "X"),
                                job("b", "Economics Teacher | Secondary School | Newham", "X")), 1)
 
+    def test_same_town_written_in_two_ways(self):
+        self.assertEqual(shown(job("a", "Associate Economist 2", "Hackajob Ltd", "Edinburgh City Centre, Edinburgh"),
+                               job("b", "Associate Economist 2", "Hackajob Ltd", "Edinburgh, Scotland")), 1)
+        self.assertEqual(shown(job("a", "Economist", "VANRATH", "Belfast, Northern Ireland"),
+                               job("b", "Economist (Belfast)", "VANRATH", "Belfast, Northern Ireland")), 1)
+        self.assertEqual(shown(job("a", "Economists for AI Training", "Weekday AI", "UK"),
+                               job("b", "Economists for AI Training", "Weekday", "UK")), 1)
+        self.assertEqual(shown(job("a", "Economist", "X", "Leeds, England"),
+                               job("b", "Economist", "X", "York, England")), 2)
+
     def test_different_roles_are_kept(self):
         self.assertEqual(shown(job("a", "Financial Economist", "Fideres"),
                                job("b", "Senior Financial Economist", "Fideres")), 2)
