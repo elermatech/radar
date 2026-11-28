@@ -55,7 +55,7 @@ def update():
                 found.append(j)
             status[name] = f"ok ({len(found)})"
         except Exception as e:          # never print the URL: it contains the key
-            msg = str(e) if isinstance(e, RuntimeError) else type(e).__name__
+            msg = str(e) if isinstance(e, RuntimeError) else f"{type(e).__name__} {getattr(getattr(e, 'response', None), 'status_code', '')}".strip()
             status[name] = f"error: {msg} ({len(found)} fetched)"
         print(f"{name}: {status[name]}")
         jobs += found
