@@ -2,7 +2,6 @@
    Everything stays in this browser: nothing is uploaded or published. */
 (function (root) {
   const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-  const OUTSIDE = /^(scotland|wales|northern ireland|republic of ireland|europe|asia|africa|north america|south america|australasia|middle east)\b/i;
   const NOISE = /^(featured|academic & research|professional & support services|phd \/ studentship|read description|save|apply|new)$/i;
   // footer and menu links in e-mails; whole phrases, so "Research" or "Account Manager" are not caught
   const NOT_A_JOB = /\b(unsubscribe|view (this e-?mail|in (your )?browser|online)|privacy (policy|notice)|terms (and|&|of)|(manage|edit|update) (your )?(alerts?|preferences|subscription|account)|your account|jobs by e-?mail|read (description|more)|apply now|search (jobs|again|all)|sign in|log ?in|register|career advice|contact us|help (centre|page)|facebook|linkedin|twitter|recruiters?|advertis(e|ing))\b/i;
@@ -89,7 +88,7 @@
       }
     }
     const codeOf = a => { for (const [k, g] of groups) if (g.anchors.includes(a)) return k; return null; };
-    const jobs = []; let outside = 0;
+    const jobs = [];
     for (const [code, g] of groups) {
       let rows = g.anchors.flatMap(lines);
       let box = g.anchors[0];
@@ -106,7 +105,6 @@
       const short = linkText.length <= 160 && g.anchors.every(a => lines(a).length < 3);
       const info = describe(rows, head ? head.textContent.replace(/\s+/g, ' ').trim() : (short ? linkText : ''), linkText);
       if (!info.title || NOT_A_JOB.test(info.title) && guessed) continue;
-      if (OUTSIDE.test(info.location)) { outside++; continue; }
       jobs.push({
         source: 'jobs.ac.uk', uid: 'jobsac:' + code, title: info.title.slice(0, 200),
         employer: info.employer.slice(0, 120), location: info.location.slice(0, 80), url: g.url,
@@ -115,7 +113,16 @@
         score: null, reasons: [], description: '', imported: true
       });
     }
-    return { jobs, outside, guessed };
+    return { jobs, guessed };
+  }
+
+  /* The same card reader, for the text lines the bookmark sends. */
+  function describeCard(rows, heading, linkText, now) {
+    now = now || new Date();
+    const info = describe(rows, heading, linkText);
+    info.posted = isoDate(info.placedText, 'placed', now);
+    info.deadline = isoDate(info.closesText, 'closes', now);
+    return info;
   }
 
   /* Minimal reader for saved e-mails (.eml): returns the HTML part. */
@@ -145,5 +152,5 @@
     catch (e) { return bytes; }
   }
 
-  root.JobsAcImport = { parse, emailHtml };
+  root.JobsAcImport = { parse, emailHtml, describeCard };
 })(window);
