@@ -22,6 +22,7 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 #paste:focus{border-color:var(--acc);outline:none}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px}
 .due{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0;font-size:14px}.due button,.due input{padding:2px 8px;font-size:12px}
 .bm{display:inline-block;background:var(--acc);color:var(--bg);border-radius:7px;padding:5px 12px;font-weight:600;text-decoration:none}
+#sources{margin-bottom:4px}#sourcehelp{margin:0 0 14px}.empty{border:1px dashed var(--line);border-radius:10px;padding:4px 14px 14px;font-size:14px}
 #areas{margin:-6px 0 12px}.sites{display:flex;flex-wrap:wrap;gap:4px 14px;padding-left:0;list-style:none;font-size:14px}
 .adz{display:inline-block;min-width:116px;min-height:23px;font-weight:600}
 </style></head><body><main>
@@ -40,7 +41,8 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <li><a href="https://www.findaphd.com/phds/?Keywords=economics" target="_blank" rel="noopener noreferrer">FindAPhD</a></li>
 <li><a href="https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?keyword=economics" target="_blank" rel="noopener noreferrer">Bank of England careers</a></li>
 </ul>
-<p><b>On a list</b>, it imports the jobs shown on that page. Repeat on each page you want.<br>
+<p><b>Only economics jobs are added.</b><br>
+<b>On a list</b>, it imports the jobs shown on that page. Repeat on each page you want.<br>
 <b>On the page of one job</b>, it imports that job and looks for its deadline. Use it to complete jobs whose list shows no deadline.</p>
 <details><summary>jobs.ac.uk only: copy and paste, or load a file</summary>
 <p><b>Copy and paste:</b></p>
@@ -56,16 +58,16 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <input id="q" type="search" placeholder="Search role, employer, topic…" aria-label="Search">
 <select id="view" aria-label="View"><option value="open">Open</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="hidden">Dismissed</option></select>
 <select id="min" aria-label="Minimum match"><option value="0">Any match score</option><option value="40">≥ 40</option><option value="60">≥ 60</option><option value="80">≥ 80</option></select>
-<select id="src" aria-label="Source"><option value="">All sources</option></select>
 <select id="sort" aria-label="Sort"><option value="score">Best match</option><option value="new">Newest</option><option value="deadline">Closing soonest</option></select>
-<label><input type="checkbox" id="econ" checked>Economics only <span id="econhidden" class="mute"></span></label>
 <label><input type="checkbox" id="fresh">New (7 days)</label>
 <label><input type="checkbox" id="sponsor">Employer on the sponsor register</label>
 </div>
+<div class="filters" id="sources" role="group" aria-label="Source"></div>
+<p class="mute" id="sourcehelp">Loaded automatically: Adzuna and The Economic Misfit. The other websites show only the jobs you import in this browser. Click one to see how.</p>
 <div class="filters" id="areas" role="group" aria-label="Areas: choose one or more"></div>
 <div class="mute" id="count"></div><div id="list"></div>
 <footer class="mute"><p id="status"></p>
-<p>Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only). Jobs from other websites appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
+<p>Only economics jobs are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
 <p>“On sponsor register” means the employer name matches a Skilled Worker licence holder. It does not guarantee this role is sponsored. No label does not mean the employer cannot sponsor.</p>
 <p>Also check: <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a></p></footer>
 </main><script src="import.js"></script><script src="sites.js"></script><script src="extras.js"></script><script>
@@ -79,18 +81,17 @@ const days=d=>(Date.now()-new Date(d))/864e5;
 const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
 function render(){
  const q=$('q').value.toLowerCase(),v=$('view').value;
- let r=jobs.filter(j=>(marks[j.uid]||'open')===v
-  &&(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
-  &&(+$('min').value===0||j.score>=+$('min').value)&&(!$('src').value||j.source===$('src').value)
+ const inView=jobs.filter(j=>(marks[j.uid]||'open')===v&&(v!=='open'||isEconJob(j)));
+ let r=inView.filter(j=>(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
+  &&(+$('min').value===0||j.score>=+$('min').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
- let off=0;
- if($('econ').checked&&v==='open'){const n=r.length;r=r.filter(isEconJob);off=n-r.length}
- $('econhidden').textContent=off?'('+off+' hidden)':'';
- drawAreas(r);
- r=r.filter(inChosenArea);
+ const bySource=j=>!chosenSource||j.source===chosenSource;
+ drawSources(r.filter(inChosenArea));
+ drawAreas(r.filter(bySource));
+ r=r.filter(bySource).filter(inChosenArea);
  const s=$('sort').value;
  r.sort((a,b)=>s==='score'?(b.score??101)-(a.score??101):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(due(a)||'9999').localeCompare(due(b)||'9999'));
- $('count').textContent=r.length+' jobs';$('list').replaceChildren(...r.map(card));
+ $('count').textContent=r.length+' jobs';$('list').replaceChildren(...(r.length?r.map(card):[emptyNote(inView)]));
 }
 function card(j){
  const a=el('article'),b=el('div'),h=el('h2'),link=el('a',j.title);
@@ -113,26 +114,23 @@ function card(j){
  b.append(acts);const sc=el('div',j.score==null?'–':String(j.score),'score');if(j.score==null)sc.title='Imported by you: not scored';a.append(sc,b);return a;
 }
 function refresh(){
- jobs=[...imported,...withoutCopies(online,imported)];
- const keep=$('src').value;$('src').replaceChildren(new Option('All sources',''));
- [...new Set(jobs.map(j=>j.source))].forEach(s=>$('src').append(new Option(s)));
- $('src').value=[...$('src').options].some(o=>o.value===keep)?keep:'';render();
+ const mine=imported.filter(j=>isEconJob(j)||marks[j.uid]);
+ jobs=[...mine,...withoutCopies(online,mine)];render();
 }
 function store(){try{localStorage.setItem('radar-imported',JSON.stringify(imported));return true}catch(e){return false}}
 function importHtml(html,strict){
  const r=JobsAcImport.parse(html||''),box=$('result');
  if(strict&&r.guessed)r.jobs=[];
  if(!r.jobs.length){box.textContent='No jobs.ac.uk job links found. Select the job cards on the page (not just plain text) and copy again.';return}
- const count=addImported(r.jobs,false);
- box.textContent='Imported '+count.added+' new job(s). '+count.known+' already there. '+(r.guessed?'These links were not in the usual format: please check each one. ':'')+(count.saved?'':'This browser could not save them: they will disappear when you close the page.');
+ const wanted=r.jobs.filter(isEconJob),left=r.jobs.length-wanted.length;
+ const count=addImported(wanted,false);
+ box.textContent='Imported '+count.added+' new job(s). '+count.known+' already there. '+(left?left+' left out: not clearly about economics. ':'')+(r.guessed?'These links were not in the usual format: please check each one. ':'')+(count.saved?'':'This browser could not save them: they will disappear when you close the page.');
 }
 $('paste').addEventListener('paste',e=>{e.preventDefault();importHtml(e.clipboardData.getData('text/html'))});
 $('paste').addEventListener('beforeinput',e=>e.preventDefault());
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();
  importHtml(/\.eml$/i.test(f.name)?JobsAcImport.emailHtml(text):text);e.target.value=''});
 $('clear').onclick=()=>{imported=[];store();$('result').textContent='Imported jobs removed.';refresh()};
-try{$('econ').checked=localStorage.getItem('radar-econ')!=='off'}catch(e){}
-$('econ').addEventListener('change',()=>{try{localStorage.setItem('radar-econ',$('econ').checked?'on':'off')}catch(e){}});
 refresh();
 setUpExtras();
 fetch('offers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
