@@ -2,13 +2,13 @@
 # This repository is public: do not add personal data.
 search:
   queries:
+    - economics
+    - research assistant economics
     - economist
     - econometrician
     - monetary policy
     - macroeconomic research
     - research analyst economics
-    - quantitative economist
-    - macro strategist
     - economic modelling
     - policy analyst economics
     - economic consultant
@@ -34,7 +34,9 @@ scoring:
     economist: 14
     economic research: 12
     research analyst: 6
-    research assistant: 6
+    research assistant: 10
+    predoc: 8           # includes predoctoral
+    pre-doc: 8
     inflation: 8
     interest rate: 5
     fiscal: 6
