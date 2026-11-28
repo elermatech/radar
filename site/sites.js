@@ -64,7 +64,7 @@
   }
 
   /* ---------- is it about economics? Same patterns as radar/econ.py ---------- */
-  const IGNORE = /london school of economics( and political science)?|business\s*(and|&)\s*economics|home economics/ig;
+  const IGNORE = /(london|norwegian|stockholm) school of economics( and political science)?|university of economics( and business)?|(faculty|school) of economics\s*(and|&)\s*business|(school|faculty|college|department) of business\s*(and|&)\s*economics|home economics/ig;
   const ECON = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|(health|financial|applied|labou?r) economic\w*|economic (research|analy\w+|policy|model\w*|consult\w+|impact|theory|forecast\w*)|macro (research|strateg\w+))(?![a-z])/i;
   const isEcon = text => ECON.test(String(text || '').replace(IGNORE, ' '));
 
