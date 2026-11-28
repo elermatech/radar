@@ -148,13 +148,15 @@ function receiveFromBookmark() {
   else {
     let payload = null;
     try { payload = JSON.parse(data); } catch (e) {}
-    importFromSite(payload);
+    if (payload && payload.backup) loadSaved(payload.backup);
+    else importFromSite(payload);
   }
   $('result').scrollIntoView({ block: 'center' });
 }
 
 function importFromSite(payload) {
   const r = RadarSites.fromBookmark(payload, today);
+  if (r.blocked) { $('result').textContent = r.site + ': not imported. ' + NOT_LOADED[r.site]; return; }
   if (!r.jobs.length) {
     $('result').textContent = r.expired ? 'Nothing imported: the deadline of ' + r.expired + ' job(s) has passed.'
       : 'No jobs could be read from that page.';
@@ -204,33 +206,63 @@ function addImported(found, single) {
 const isEconJob = j => j.rules === 2 ? !!j.econ    // jobs saved under older rules: judge by what is left
   : RadarSites.isEcon(j.title, j.employer, (j.reasons || []).map(r => r[0]).join(' . '));
 
-/* ---------- source buttons: every website is listed, also when it has no jobs ---------- */
+/* ---------- the Sources and Area buttons ---------- */
 const SOURCES = [
   ['Adzuna', ''],
   ['The Economic Misfit', 'https://theeconomicmisfit.com/econjobboard/'],
   ['jobs.ac.uk', 'https://www.jobs.ac.uk/search/?keywords=economics&location=London'],
   ['INOMICS', 'https://inomics.com/top/jobs'],
   ['EconJobMarket', 'https://econjobmarket.org/positions'],
-  ['EURAXESS', 'https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=keywords%3Aeconomics'],
+  ['EURAXESS', 'https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A117'],
   ['FindAPhD', 'https://www.findaphd.com/phds/?Keywords=economics'],
-  ['Bank of England', 'https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?keyword=economics'],
+  ['Bank of England', 'https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs'],
   ['Academic Positions', 'https://academicpositions.com/jobs/field/economics']
 ];
 const AUTOMATIC = ['Adzuna', 'The Economic Misfit'];
-let chosenSource = '';
+const AREA_CHOICES = [['', 'All'], ['london', 'London'], ['uk', 'Rest of England / UK'], ['europe', 'Europe']];
+const AREA_GROUPS = { london: ['london'], uk: ['england', 'uk-other'], europe: ['europe'] };
+let chosenSource = '', chosenArea = '';
+try { chosenArea = localStorage.getItem('radar-area') || ''; } catch (e) {}
+if (!AREA_GROUPS[chosenArea]) chosenArea = '';
+
+const inArea = (j, key) => !key || RadarSites.areasOf(j).some(a => AREA_GROUPS[key].includes(a));
+const inChosenArea = j => inArea(j, chosenArea);
+
+function keepArea(key) {
+  chosenArea = key;
+  try { localStorage.setItem('radar-area', key); } catch (e) {}
+}
+
+/* One button that opens a list. Every choice is listed with its number of jobs, also when it has none. */
+function drawMenu(id, label, choices, chosen, pick) {
+  const menu = $(id + 'menu'), current = choices.find(c => c[0] === chosen) || choices[0];
+  menu.querySelector('summary').textContent = label + ': ' + current[1] + ' (' + current[2] + ') ▾';
+  $(id + 's').replaceChildren(...choices.map(([value, name, n]) => {
+    const b = el('button', name + ' (' + n + ')');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', chosen === value);
+    b.onclick = () => { menu.open = false; pick(value); render(); };
+    return b;
+  }));
+}
 
 function drawSources(list) {
   const names = [...new Set([...SOURCES.map(s => s[0]), ...list.map(j => j.source)])];
-  const button = (value, label) => {
-    const b = el('button', label);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', chosenSource === value);
-    b.onclick = () => { chosenSource = value; render(); };
-    return b;
-  };
-  $('sources').replaceChildren(button('', 'All sources (' + list.length + ')'),
-    ...names.map(n => button(n, n + ' (' + list.filter(j => j.source === n).length + ')')));
+  drawMenu('source', 'Sources', [['', 'All', list.length], ...names.map(n => [n, n, list.filter(j => j.source === n).length])],
+    chosenSource, value => { chosenSource = value; });
 }
+
+function drawAreas(list) {
+  drawMenu('area', 'Area', AREA_CHOICES.map(([key, name]) => [key, name, list.filter(j => inArea(j, key)).length]),
+    chosenArea, keepArea);
+}
+
+/* Websites Radar does not load for you, and why. */
+const NOT_LOADED = {
+  'Academic Positions': 'Its terms do not allow copying or saving its content without written permission, also for private use. Search on its website.',
+  'INOMICS': 'Its terms do not allow automated access without permission, so nobody loads it for you.',
+  'FindAPhD': 'It shows a check against bots, so it cannot be loaded for you.'
+};
 
 /* What to say when the list is empty, so that an empty source is never a mystery. */
 function emptyNote(inView) {
@@ -248,14 +280,14 @@ function emptyNote(inView) {
   } else if (AUTOMATIC.includes(name)) {
     say(name + ' is loaded automatically once a day. It has no recent economics job to show right now.');
   } else if (name) {
-    say('No ' + name + ' jobs yet. This website is not loaded automatically: you add its jobs yourself, and only you see them.');
+    say('No ' + name + ' jobs in this browser. Jobs from this website are private: they are saved only where they were loaded.');
+    if (NOT_LOADED[name]) say(NOT_LOADED[name]);
     const url = (SOURCES.find(s => s[0] === name) || [])[1];
     if (url) {
       const link = el('a', 'Open ' + name);
       link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      box.append(link, el('p', 'Then click "Send to Radar" in your bookmarks bar (see "Import jobs from other websites" above). Only economics jobs are added.'));
+      box.append(link);
     }
-    if (name === 'jobs.ac.uk') say('Its lists do not show the department, so many economics posts are left out. Open a post and click the bookmark on its own page: a job you pick that way is always added.');
   } else {
     say('No jobs to show.');
   }
@@ -264,38 +296,55 @@ function emptyNote(inView) {
 
 function clearFilters() {
   $('q').value = ''; $('min').value = '0'; $('fresh').checked = false; $('sponsor').checked = false;
-  chosenAreas.clear();
-  try { localStorage.setItem('radar-areas', '[]'); } catch (e) {}
+  keepArea('');
   render();
 }
 
-/* ---------- area buttons: pick as many as you like ---------- */
-let chosenAreas = new Set();
-try { chosenAreas = new Set(JSON.parse(localStorage.getItem('radar-areas')) || []); } catch (e) {}
+/* ---------- your private jobs as a file, to move them to another browser ---------- */
+function cleanSaved(list) {
+  const text = (s, n) => String(s || '').slice(0, n), date = d => /^\d{4}-\d\d-\d\d$/.test(d || '') ? d : null;
+  return (Array.isArray(list) ? list : []).slice(0, 3000)
+    .filter(j => j && j.uid && j.title && j.source && /^https?:\/\//.test(j.url || ''))
+    .map(j => ({
+      source: text(j.source, 60), uid: text(j.uid, 300), url: text(j.url, 600), title: text(j.title, 200),
+      employer: text(j.employer, 160), location: text(j.location, 160), salary_text: text(j.salary_text, 160),
+      note: text(j.note, 120), posted: date(j.posted), deadline: date(j.deadline), deadline_from_text: !!j.deadline_from_text,
+      first_seen: date(j.first_seen) || today, score: null, reasons: [], description: '', imported: true,
+      econ: !!j.econ, rules: j.rules === 2 ? 2 : 0
+    }));
+}
 
-const inChosenArea = j => !chosenAreas.size || RadarSites.areasOf(j).some(a => chosenAreas.has(a));
+function loadSaved(list) {
+  const all = cleanSaved(list), live = all.filter(j => !j.deadline || j.deadline >= today);
+  const wanted = live.filter(isEconJob);
+  if (!wanted.length) { $('result').textContent = 'No open economics jobs found in that file.'; return; }
+  const count = addImported(wanted, false);
+  $('result').textContent = 'Loaded ' + count.added + ' new job(s), ' + count.known + ' already there.' +
+    (all.length - live.length ? ' ' + (all.length - live.length) + ' with a passed deadline skipped.' : '') +
+    (count.saved ? '' : ' This browser could not save them: they will disappear when you close the page.');
+}
 
-function drawAreas(list) {
-  const count = {};
-  list.forEach(j => RadarSites.areasOf(j).forEach(a => { count[a] = (count[a] || 0) + 1; }));
-  const button = (label, pressed, onclick) => {
-    const b = el('button', label);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', pressed);
-    b.onclick = () => {
-      onclick();
-      try { localStorage.setItem('radar-areas', JSON.stringify([...chosenAreas])); } catch (e) {}
-      render();
-    };
-    return b;
-  };
-  $('areas').replaceChildren(button('All areas', !chosenAreas.size, () => chosenAreas.clear()),
-    ...RadarSites.AREAS.filter(([key]) => count[key] || chosenAreas.has(key)).map(([key, name]) =>
-      button(name + ' (' + (count[key] || 0) + ')', chosenAreas.has(key),
-        () => { chosenAreas.has(key) ? chosenAreas.delete(key) : chosenAreas.add(key); })));
+function saveMyJobs() {
+  const link = el('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify({ radar: 1, jobs: imported })], { type: 'application/json' }));
+  link.download = 'radar-my-jobs.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 function setUpExtras() {
+  $('save').onclick = saveMyJobs;
+  $('load').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    let data = null;
+    try { data = JSON.parse(await file.text()); } catch (err) {}
+    loadSaved(data && data.jobs);
+    e.target.value = '';
+  });
+  document.addEventListener('click', e => {      // a click elsewhere closes the open list
+    document.querySelectorAll('details.menu[open]').forEach(m => { if (!m.contains(e.target) && e.target.isConnected) m.open = false; });
+  });
   const bookmark = $('bm');
   bookmark.href = 'javascript:' + encodeURIComponent('(' + sendToRadar + ')(' + JSON.stringify(SITE) + ')');
   bookmark.onclick = e => {
