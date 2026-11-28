@@ -7,6 +7,25 @@ const due = j => j.deadline || myDates[j.uid] || null;
 const niceDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB',
   { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+/* A job you imported that Adzuna also lists is shown once: your copy, which has the jobs.ac.uk deadline. */
+function copyKey(j) {
+  const words = (text, noise) => ((text || '').toLowerCase().match(/[a-z0-9]+/g) || [])
+    .filter(w => !noise.includes(w)).join(' ');
+  const employer = words(j.employer, ['the', 'ltd', 'limited', 'plc', 'llp', 'inc', 'uk', 'recruitment']);
+  const where = /london/i.test(j.location) ? 'london' : words((j.location || '').split(',')[0], []);
+  return employer ? [words(j.title, ['a', 'an', 'the', 'at', 'in']), employer, where].join('|') : null;
+}
+
+function withoutCopies(online, imported) {
+  const mine = new Map(imported.map(j => [copyKey(j), j]));
+  mine.delete(null);
+  return online.filter(j => {
+    const twin = mine.get(copyKey(j));
+    if (twin && marks[j.uid] && !marks[twin.uid]) marks[twin.uid] = marks[j.uid];   // keep Saved / Applied / Dismissed
+    return !twin;
+  });
+}
+
 function deadlineRow(j) {
   const row = el('div', '', 'due'), date = due(j);
   if (date) {
