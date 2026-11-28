@@ -12,11 +12,16 @@ It also reads the RSS job feed that [The Economic Misfit](https://theeconomicmis
 
 ## Other websites (private import)
 Drag "Send to Radar" to your bookmarks bar. On jobs.ac.uk, INOMICS, EconJobMarket, EURAXESS,
-The Economic Misfit, FindAPhD, Academic Positions or Bank of England careers, click it on a list to import the jobs
+The Economic Misfit, FindAPhD or Bank of England careers, click it on a list to import the jobs
 shown, or on one job's page to import it with its deadline. It reads only the page you are viewing
 and makes no requests of its own. Other websites get a general reader; add dedicated ones in
 `site/sites.js`. Imported jobs are kept in your browser only: they are not uploaded, published or
-shared, and they are not scored. Choose one or more areas with the buttons above the list.
+shared, and they are not scored. Use the Sources and Area buttons above the list.
+
+## Private jobs
+Jobs from other websites are saved only in the browser where they were loaded. To move them to another
+browser, use "Save my imported jobs to a file" and load that file there. Do not commit that file.
+Academic Positions is not imported: its terms do not allow saving its content without written permission.
 
 ## Only economics jobs
 Radar shows a job when its title is about economics, or when it is a research or analysis role whose
