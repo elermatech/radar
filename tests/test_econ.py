@@ -8,7 +8,7 @@ CFG = yaml.safe_load((pathlib.Path(__file__).parent.parent / "profile.yaml").rea
 class T(unittest.TestCase):
     def test_economics_jobs(self):
         for title in ["Economist", "Research Assistant in Economics", "Econometrician", "Macroeconomic Analyst",
-                      "Analyst, Monetary Analysis", "Research Officer - Economic Policy"]:
+                      "Analyst, Monetary Analysis", "Research Officer - Economic Policy", "Business and Economics Teacher"]:
             self.assertTrue(is_econ(title), title)
 
     def test_other_subjects(self):
@@ -20,6 +20,8 @@ class T(unittest.TestCase):
         self.assertFalse(is_econ("Marketing Manager", "London School of Economics and Political Science"))
         self.assertFalse(is_econ("Professor of Marketing", "School of Business and Economics"))
         self.assertFalse(is_econ("Office Manager", "The Economist Group", "Join The Economist"))
+        self.assertFalse(is_econ("PhD in Accounting and Law", "NHH Norwegian School of Economics"))
+        self.assertFalse(is_econ("Lecturer in Marketing", "Faculty of Economics and Business"))
         self.assertTrue(is_econ("Research Assistant", "London School of Economics", "Department of Economics project"))
 
     def test_process_marks_each_job(self):
