@@ -11,11 +11,15 @@ Advertised salaries are shown when the advert gives one; estimated salaries are 
 
 ## Other websites (private import)
 Drag "Send to Radar" to your bookmarks bar. On jobs.ac.uk, INOMICS, EconJobMarket, EURAXESS,
-The Economic Misfit, FindAPhD or Bank of England careers, click it on a list to import the jobs
+The Economic Misfit, FindAPhD, Academic Positions or Bank of England careers, click it on a list to import the jobs
 shown, or on one job's page to import it with its deadline. It reads only the page you are viewing
 and makes no requests of its own. Other websites get a general reader; add dedicated ones in
 `site/sites.js`. Imported jobs are kept in your browser only: they are not uploaded, published or
 shared, and they are not scored. Choose one or more areas with the buttons above the list.
+
+"Economics only" (on by default) hides jobs whose advert does not talk about economics. The name
+"London School of Economics" does not count. A job you import from its own page is always shown.
+The words are in `radar/econ.py` and `site/sites.js`.
 
 ## Keys
 Online: add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` as repository secrets
