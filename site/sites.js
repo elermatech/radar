@@ -30,11 +30,11 @@
     ['mea', 'Middle East & Africa'], ['remote', 'Remote'], ['unknown', 'Area not identified']];
   const words = list => new RegExp('(^|[^a-zà-ÿ])(' + list + ')(?![a-zà-ÿ])', 'i');
   const FOREIGN = [
-    ['europe', words('albania|andorra|austria|belarus|belgium|bosnia|bulgaria|croatia|cyprus|czech republic|czechia|denmark|estonia|finland|france|germany|deutschland|greece|hungary|iceland|ireland|italy|kosovo|latvia|liechtenstein|lithuania|luxembourg|malta|moldova|monaco|montenegro|netherlands|north macedonia|norway|poland|portugal|romania|russia|serbia|slovakia|slovenia|spain|sweden|switzerland|turkey|türkiye|ukraine')],
-    ['northam', words('usa|u\\.s\\.a?\\.?|united states|canada|alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|wisconsin|wyoming')],
-    ['apac', words('australia|bangladesh|china|hong kong|india|indonesia|japan|kazakhstan|korea|macao|macau|malaysia|nepal|new zealand|pakistan|philippines|singapore|sri lanka|taiwan|thailand|uzbekistan|vietnam|viet nam')],
-    ['latam', words('argentina|bolivia|brazil|chile|colombia|costa rica|dominican republic|ecuador|guatemala|jamaica|mexico|panama|paraguay|peru|uruguay|venezuela')],
-    ['mea', words('algeria|bahrain|egypt|ethiopia|ghana|iran|iraq|israel|jordan|kenya|kuwait|lebanon|morocco|nigeria|oman|qatar|rwanda|saudi arabia|senegal|south africa|tanzania|tunisia|uganda|united arab emirates|uae')]];
+    ['europe', words('albania|andorra|austria|belarus|belgium|bosnia|bulgaria|croatia|cyprus|czech republic|czechia|denmark|estonia|finland|france|germany|deutschland|greece|hungary|iceland|ireland|italy|kosovo|latvia|liechtenstein|lithuania|luxembourg|malta|moldova|monaco|montenegro|netherlands|north macedonia|norway|poland|portugal|romania|russia|serbia|slovakia|slovenia|spain|sweden|switzerland|turkey|türkiye|ukraine|europe')],
+    ['northam', words('usa|u\\.s\\.a?\\.?|united states|canada|alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|wisconsin|wyoming|north america')],
+    ['apac', words('australia|bangladesh|china|hong kong|india|indonesia|japan|kazakhstan|korea|macao|macau|malaysia|nepal|new zealand|pakistan|philippines|singapore|sri lanka|taiwan|thailand|uzbekistan|vietnam|viet nam|asia|australasia')],
+    ['latam', words('argentina|bolivia|brazil|chile|colombia|costa rica|dominican republic|ecuador|guatemala|jamaica|mexico|panama|paraguay|peru|uruguay|venezuela|south america|central america|latin america')],
+    ['mea', words('algeria|bahrain|egypt|ethiopia|ghana|iran|iraq|israel|jordan|kenya|kuwait|lebanon|morocco|nigeria|oman|qatar|rwanda|saudi arabia|senegal|south africa|tanzania|tunisia|uganda|united arab emirates|uae|africa|middle east')]];
   const NATIONS = words('scotland|wales|edinburgh|glasgow|aberdeen|dundee|stirling|st andrews|inverness|cardiff|swansea|aberystwyth|belfast');
   const ENGLAND = words('england|manchester|birmingham|leeds|bristol|liverpool|sheffield|newcastle upon tyne|nottingham|southampton|oxford|cambridge|coventry|leicester|york|bath|exeter|norwich|reading|durham|lancaster|brighton|guildford|loughborough|canterbury|colchester');
   const UK = words('united kingdom|great britain|uk');
@@ -78,6 +78,24 @@
     return ROLE.test(parts[0]) && (EVIDENCE.test(parts[1] + ' . ' + parts[2]) || FIRM.test(parts[1]));
   }
 
+  /* EURAXESS: Italian economics groups (ECON-01 to ECON-05) and ads tagged only with core economics fields.
+     Its "Economics" tag alone also covers management, finance, marketing and more, so it is not enough. */
+  const ECON_GROUP = /\bECON-0[1-5](?!\d)/i, BUSINESS_GROUP = /\bECON-(0[6-9]|1\d)(?!\d)/i;
+  const ECON_WORDS = /\b(politica economica|economia politica|econom[ií]a pol[ií]tica|econom[ií]a aplicada|economia applicata|scienza delle finanze|econometri[ac]\w*)\b/i;
+  const CORE_FIELD = /^Economics » (Econometrics|Macroeconomics|Microeconomics|Economic theory|Economic policy)$/;
+  const BUSINESS_FIELD = /^Economics » (Management studies|Marketing|Business economics|Financial science|Administrative sciences|Tourism studies)$/;
+  const OTHER_SUBJECT = /\b(accounting|marketing|management|organi[sz]ation studies|sociology)\b/i;
+  function euraxessEcon(card, title, general) {
+    if (BUSINESS_GROUP.test(title) && !ECON_GROUP.test(title)) return false;      // accounting, management, ...
+    if (OTHER_SUBJECT.test(title) && !TITLE.test(title.replace(IGNORE, ' '))) return false;
+    if (general || ECON_GROUP.test(title) || ECON_WORDS.test(title)) return true;
+    const a = card.l.findIndex(r => /^Research Field\s*:/i.test(r));
+    const b = card.l.findIndex((r, i) => i > a && /^(Researcher Profile|Funding Programme|Application Deadline)\s*:/i.test(r));
+    const fields = a < 0 || b < 0 ? [] : card.l.slice(a + 1, b);
+    return fields.some(f => CORE_FIELD.test(f)) &&
+      fields.every(f => /^Economics\b/.test(f) && !BUSINESS_FIELD.test(f));
+  }
+
   /* ---------- websites ---------- */
   const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
   const mark = (card, re) => { const m = (card.m || []).find(x => re.test(x[0])); return m ? m[1] : ''; };
@@ -102,7 +120,7 @@
   const SITES = [
     { host: /(^|\.)jobs\.ac\.uk$/, name: 'jobs.ac.uk', id: /^\/job\/([A-Za-z0-9]+)/, prefix: 'jobsac:', upper: true,
       read: card => root.JobsAcImport.describeCard(card.l, card.h, card.a) },
-    { host: /(^|\.)euraxess\.ec\.europa\.eu$/, name: 'EURAXESS', id: /^\/jobs\/(\d+)\/?$/, prefix: 'euraxess:',
+    { host: /(^|\.)euraxess\.ec\.europa\.eu$/, name: 'EURAXESS', id: /^\/jobs\/(\d+)\/?$/, prefix: 'euraxess:', econ: euraxessEcon,
       read: card => {
         const i = card.l.findIndex(r => /Posted on:/i.test(r));
         const p = i < 0 ? null : /^(.*?)\s*Posted on:\s*(.*)$/i.exec(card.l[i]);
@@ -111,7 +129,8 @@
         return {
           title: card.h || card.a, employer: p ? p[1] || card.l[i - 1] || '' : '',
           location: place.toLowerCase().startsWith(country.toLowerCase()) ? place : [country, place].filter(Boolean).join(', '),
-          posted: p && parseDate(p[2] || card.l[i + 1]), deadline: parseDate(after(card, 'Application Deadline'))
+          posted: p && parseDate(p[2] || card.l[i + 1]),
+          deadline: parseDate(after(card, 'Application Deadline')) || parseDate(mark(card, /^time$/))  // long cards are cut
         };
       } },
     { host: /(^|\.)econjobmarket\.org$/, name: 'EconJobMarket', id: /(?:^\/positions\/|#ad-)(\d+)$/, prefix: 'ejm:',
@@ -260,7 +279,8 @@
       if (!where || !Array.isArray(card.l)) continue;
       if (site.unknown && card.l.length < 2) continue;
       const job = site.read(card, today);
-      add(job, where, isEcon(job.title, job.employer, [card.h, ...card.l].join(' . ')));
+      const general = isEcon(job.title, job.employer, [card.h, ...card.l].join(' . '));
+      add(job, where, site.econ ? site.econ(card, job.title || '', general) : general);
     }
     return { jobs: [...out.values()], expired, site: site.name, single: !!(payload && payload.job), unknown: !!site.unknown };
   }
