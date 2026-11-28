@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Radar · Economics jobs, England</title>
+<meta name="robots" content="noindex"><title>Radar · Economics jobs</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#17211d;--mute:#5d6a64;--line:#dcd9d0;--acc:#0f5c4a;--soft:#e3efe9}
 @media(prefers-color-scheme:dark){:root{--bg:#111614;--card:#19201d;--ink:#e8ece9;--mute:#9aa8a1;--line:#2c3631;--acc:#6fcdb0;--soft:#1f3029}}
@@ -22,36 +22,51 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 #paste:focus{border-color:var(--acc);outline:none}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px}
 .due{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0;font-size:14px}.due button,.due input{padding:2px 8px;font-size:12px}
 .bm{display:inline-block;background:var(--acc);color:var(--bg);border-radius:7px;padding:5px 12px;font-weight:600;text-decoration:none}
+#areas{margin:-6px 0 12px}.sites{display:flex;flex-wrap:wrap;gap:4px 14px;padding-left:0;list-style:none;font-size:14px}
 .adz{display:inline-block;min-width:116px;min-height:23px;font-weight:600}
 </style></head><body><main>
 <h1>Radar</h1><div class="mute" id="meta">Loading…</div><div id="banner"></div>
-<details class="import" id="importer"><summary>Import jobs.ac.uk jobs (only you see them)</summary>
-<p><b>One click:</b> drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a></p>
-<p>Then open <a href="https://www.jobs.ac.uk/?location=London" target="_blank" rel="noopener noreferrer">London jobs on jobs.ac.uk</a> and click the bookmark. The jobs on that page appear here with their deadlines. Repeat on each page you want.</p>
-<p><b>Or copy and paste:</b></p>
+<details class="import" id="importer"><summary>Import jobs from other websites (only you see them)</summary>
+<p><b>1.</b> Drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a><br>
+<span class="mute">If you saved it before this update, delete that bookmark and drag this one.</span></p>
+<p><b>2.</b> Open a website, search as usual, and click the bookmark:</p>
+<ul class="sites">
+<li><a href="https://www.jobs.ac.uk/?location=London" target="_blank" rel="noopener noreferrer">jobs.ac.uk</a></li>
+<li><a href="https://inomics.com/top/jobs" target="_blank" rel="noopener noreferrer">INOMICS</a></li>
+<li><a href="https://econjobmarket.org/positions" target="_blank" rel="noopener noreferrer">EconJobMarket</a> (<a href="https://econjobmarket.org/market" target="_blank" rel="noopener noreferrer">RA and pre-docs</a>)</li>
+<li><a href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" rel="noopener noreferrer">EURAXESS</a></li>
+<li><a href="https://theeconomicmisfit.com/econjobboard/" target="_blank" rel="noopener noreferrer">The Economic Misfit</a></li>
+<li><a href="https://www.findaphd.com/phds/?Keywords=econometrics" target="_blank" rel="noopener noreferrer">FindAPhD</a></li>
+<li><a href="https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs" target="_blank" rel="noopener noreferrer">Bank of England careers</a></li>
+</ul>
+<p><b>On a list</b>, it imports the jobs shown on that page. Repeat on each page you want.<br>
+<b>On the page of one job</b>, it imports that job and looks for its deadline. Use it to complete jobs whose list shows no deadline.</p>
+<details><summary>jobs.ac.uk only: copy and paste, or load a file</summary>
+<p><b>Copy and paste:</b></p>
 <ol><li><a href="https://www.jobs.ac.uk/" target="_blank" rel="noopener noreferrer">Open jobs.ac.uk</a> and search or browse.</li>
 <li>With the mouse, select the job cards you want (title and details) and press <b>Ctrl+C</b>.</li>
 <li>Click the box below and press <b>Ctrl+V</b>.</li></ol>
 <div id="paste" contenteditable="true" role="textbox" aria-label="Paste jobs here" spellcheck="false">Click here and press Ctrl+V</div>
-<div class="row"><label>Or load a saved alert e-mail or web page (.eml, .html): <input type="file" id="file" accept=".eml,.html,.htm"></label><button type="button" id="clear">Remove all imported jobs</button></div>
+<div class="row"><label>Or load a saved alert e-mail or web page (.eml, .html): <input type="file" id="file" accept=".eml,.html,.htm"></label></div></details>
+<div class="row"><button type="button" id="clear">Remove all imported jobs</button></div>
 <p id="result" role="status"></p>
 <p class="mute">Imported jobs are saved in this browser only. They are not uploaded or shown to other visitors.</p></details>
 <div class="filters">
 <input id="q" type="search" placeholder="Search role, employer, topic…" aria-label="Search">
 <select id="view" aria-label="View"><option value="open">Open</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="hidden">Dismissed</option></select>
-<select id="loc" aria-label="Area"><option value="">All England</option><option value="london">London</option><option value="other">Outside London</option></select>
 <select id="min" aria-label="Minimum match"><option value="0">Any match score</option><option value="40">≥ 40</option><option value="60">≥ 60</option><option value="80">≥ 80</option></select>
 <select id="src" aria-label="Source"><option value="">All sources</option></select>
 <select id="sort" aria-label="Sort"><option value="score">Best match</option><option value="new">Newest</option><option value="deadline">Closing soonest</option></select>
 <label><input type="checkbox" id="fresh">New (7 days)</label>
 <label><input type="checkbox" id="sponsor">Employer on the sponsor register</label>
 </div>
+<div class="filters" id="areas" role="group" aria-label="Areas: choose one or more"></div>
 <div class="mute" id="count"></div><div id="list"></div>
 <footer class="mute"><p id="status"></p>
-<p>Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a>. jobs.ac.uk jobs appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
+<p>Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only). Jobs from other websites appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
 <p>“On sponsor register” means the employer name matches a Skilled Worker licence holder. It does not guarantee this role is sponsored. No label does not mean the employer cannot sponsor.</p>
-<p>Also check (not collected automatically): <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a> · <a href="https://www.bankofengland.co.uk/careers">Bank of England</a> · <a href="https://www.jobs.ac.uk/">jobs.ac.uk</a></p></footer>
-</main><script src="import.js"></script><script src="extras.js"></script><script>
+<p>Also check: <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a></p></footer>
+</main><script src="import.js"></script><script src="sites.js"></script><script src="extras.js"></script><script>
 const $=id=>document.getElementById(id);
 let jobs=[],online=[],imported=[],marks={};
 const today=new Date().toISOString().slice(0,10);
@@ -61,12 +76,13 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 const days=d=>(Date.now()-new Date(d))/864e5;
 const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
 function render(){
- const q=$('q').value.toLowerCase(),v=$('view').value,l=$('loc').value;
+ const q=$('q').value.toLowerCase(),v=$('view').value;
  let r=jobs.filter(j=>(marks[j.uid]||'open')===v
   &&(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
-  &&(!l||(j.location.toLowerCase().includes('london')===(l==='london')))
   &&(+$('min').value===0||j.score>=+$('min').value)&&(!$('src').value||j.source===$('src').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
+ drawAreas(r);
+ r=r.filter(inChosenArea);
  const s=$('sort').value;
  r.sort((a,b)=>s==='score'?(b.score??101)-(a.score??101):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(due(a)||'9999').localeCompare(due(b)||'9999'));
  $('count').textContent=r.length+' jobs';$('list').replaceChildren(...r.map(card));
@@ -78,6 +94,7 @@ function card(j){
  const info=[];
  if(!j.salary_estimated&&(j.salary_min||j.salary_max))info.push([...new Set([j.salary_min,j.salary_max].filter(Boolean).map(money))].join('–')+(j.salary_estimated?' (estimated)':''));
  if(j.salary_text)info.push(j.salary_text);
+ if(j.note)info.push(j.note);
  if(j.posted)info.push('posted '+j.posted);
  if(info.length)b.append(el('div',info.join(' · '),'mute'));
  b.append(deadlineRow(j));
@@ -100,12 +117,9 @@ function store(){try{localStorage.setItem('radar-imported',JSON.stringify(import
 function importHtml(html,strict){
  const r=JobsAcImport.parse(html||''),box=$('result');
  if(strict&&r.guessed)r.jobs=[];
- if(!r.jobs.length){box.textContent=r.outside?'Only jobs outside England were found, so nothing was imported.':'No jobs.ac.uk job links found. Select the job cards on the page (not just plain text) and copy again.';return}
- const known=new Set(imported.map(j=>j.uid)),fresh=r.jobs.filter(j=>!known.has(j.uid));
- imported=[...fresh,...imported];
- const saved=store();
- box.textContent='Imported '+fresh.length+' new job(s). '+(r.jobs.length-fresh.length)+' already there. '+(r.outside?r.outside+' outside England skipped. ':'')+(r.guessed?'These links were not in the usual format: please check each one. ':'')+(saved?'':'This browser could not save them: they will disappear when you close the page.');
- $('view').value='open';refresh();
+ if(!r.jobs.length){box.textContent='No jobs.ac.uk job links found. Select the job cards on the page (not just plain text) and copy again.';return}
+ const count=addImported(r.jobs,false);
+ box.textContent='Imported '+count.added+' new job(s). '+count.known+' already there. '+(r.guessed?'These links were not in the usual format: please check each one. ':'')+(count.saved?'':'This browser could not save them: they will disappear when you close the page.');
 }
 $('paste').addEventListener('paste',e=>{e.preventDefault();importHtml(e.clipboardData.getData('text/html'))});
 $('paste').addEventListener('beforeinput',e=>e.preventDefault());
@@ -115,7 +129,7 @@ $('clear').onclick=()=>{imported=[];store();$('result').textContent='Imported jo
 refresh();
 setUpExtras();
 fetch('offers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- online=d.jobs;$('meta').textContent='Economics jobs in England · updated '+d.updated.replace('T',' ').slice(0,16)+' UTC';
+ online=d.jobs;$('meta').textContent='Economics jobs · updated '+d.updated.replace('T',' ').slice(0,16)+' UTC';
  if(d.demo)$('banner').append(el('div','DEMO: fictional jobs.','demo'));
  $('status').textContent=Object.entries(d.sources).map(x=>x.join(': ')).join(' · ');
  refresh();
