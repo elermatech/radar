@@ -66,7 +66,7 @@
   /* ---------- is it about economics? Same patterns as radar/econ.py ---------- */
   const IGNORE = /(london|norwegian|stockholm) school of economics( and political science)?|university of economics( and business)?|(faculty|school) of economics\s*(and|&)\s*business|(school|faculty|college|department) of business\s*(and|&)\s*economics|home economics/ig;
   const NOT_WANTED = /\bteachers?\b|\btutors?\b|\ba[\s-]?level\b|\bsixth form\b|\bcover supervisor\b|^\W*(\w+\s*\/\s*)?economics graduates?\W*$|\bcloud economics\b|\bfinops\b|\brecruitment consultant\b/i;
-  const TITLE = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs)|macro (research|strateg\w*|analyst))\b/i;
+  const TITLE = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs|studies|history)|macro (research|strateg\w*|analyst))\b/i;
   const ROLE = /\b(research (assistant|associate|fellow|analyst|officer|intern)|researcher|pre-?doc\w*|post-?doc\w*|doctoral|phd|analyst|forecast\w*|modell?er|quantitative)\b/i;
   const EVIDENCE = /\b(econometric\w*|(macro|micro)[\s-]?econom\w*|monetary (policy|economics|analysis|union|transmission)|central bank\w*|economists?|(department|school|faculty|institute|centre|center) (of|for) economics?|economic (research|analy\w*|consult\w*|policy|model\w*|theory|forecast\w*)|economics (research|team|department|consult\w*|project))\b/i;
   const FIRM = /\beconomics\b|\beconomic (research|consult\w*)\b/i;
