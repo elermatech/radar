@@ -3,8 +3,10 @@ import re
 
 # words that vary between reposts and do not tell two employers or two roles apart
 EMPLOYER_NOISE = {"the", "ltd", "limited", "plc", "llp", "inc", "sarl", "eu", "uk",
-                  "recruitment", "technologies", "technology", "digital"}
+                  "recruitment", "technologies", "technology", "digital", "ai"}
 TITLE_NOISE = {"a", "an", "the", "at", "in"}
+# too wide to say that two adverts are in the same town
+REGIONS = {"uk", "united kingdom", "great britain", "england", "scotland", "wales", "northern ireland"}
 
 def _words(text, drop):
     words = re.findall(r"[a-z0-9]+", (text or "").lower())
@@ -12,6 +14,17 @@ def _words(text, drop):
 
 def _first_place(job):
     return _words(job.location.split(",")[0], ())
+
+def _title(job):
+    """The title, without the town in brackets: "Economist (Belfast)" in Belfast is "Economist"."""
+    place = _first_place(job)
+    text = re.sub(r"\(([^()]*)\)", lambda m: " " if _words(m.group(1), ()) == place else m.group(0), job.title)
+    return _words(text, TITLE_NOISE)
+
+def _within(a, b):
+    """Is the town of a named in the location of b? "Edinburgh" in "Edinburgh City Centre, Edinburgh"."""
+    place = _first_place(a)
+    return place not in REGIONS and place in [_words(p, ()) for p in b.location.split(",")]
 
 def exact_key(job):
     """Also the key used to remember when a job was first seen."""
@@ -28,7 +41,7 @@ def _pay(a, b):
 def is_duplicate(a, b):
     if exact_key(a) == exact_key(b):
         return True
-    if _words(a.title, TITLE_NOISE) != _words(b.title, TITLE_NOISE):
+    if _title(a) != _title(b):
         return False
     pay = _pay(a, b)
     if pay == "different":
@@ -43,7 +56,7 @@ def is_duplicate(a, b):
     if "london" in a.location.lower() and "london" in b.location.lower():
         # two different London areas need more proof than the title and the employer
         return "london" in (pa, pb) or pay == "same" or same_text
-    return False
+    return _within(a, b) or _within(b, a)
 
 def merge(jobs):
     """Return [(job to show, [all its copies])]. The best copy is the one shown."""
