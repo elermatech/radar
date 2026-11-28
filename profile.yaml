@@ -87,6 +87,8 @@ teamtailor_feeds: []
 # Optional: employers on greenhouse, lever or ashby
 company_boards: []
 # Optional: other RSS feeds (check their reuse terms first)
-rss_feeds: []
+rss_feeds:
+  # The "RSS" link offered on the site's own job board
+  - {name: "The Economic Misfit", url: "https://theeconomicmisfit.com/?feed=job_feed"}
 
 sponsor_check: true
