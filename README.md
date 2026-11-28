@@ -1,7 +1,7 @@
-# Radar: economics jobs in England
+# Radar: economics jobs
 
-A small static job board. A daily script reads employers' public job feeds, keeps
-jobs in England, scores them by keyword (`profile.yaml`) and builds the site.
+A small static job board. A daily script searches Adzuna for UK jobs, scores them
+by keyword (`profile.yaml`), removes repeated adverts and builds the site.
 Only the job facts (title, employer, location, date, advertised salary) and a link to the advert are published.
 
 ## Sources
@@ -9,11 +9,13 @@ Jobs by [Adzuna](https://www.adzuna.co.uk), through its official API. It needs a
 Each update makes at most 20 API calls (`adzuna` in `profile.yaml`).
 Advertised salaries are shown when the advert gives one; estimated salaries are not published.
 
-## jobs.ac.uk (private import)
-Open "Import jobs.ac.uk jobs", copy job cards on jobs.ac.uk and paste them in the box,
-or load a saved alert e-mail (.eml). Imported jobs are kept in your browser only: they are
-not uploaded, published or shared, and they are not scored. This also works by opening
-`site/index.html` directly. The online site and the local file keep separate lists.
+## Other websites (private import)
+Drag "Send to Radar" to your bookmarks bar. On jobs.ac.uk, INOMICS, EconJobMarket, EURAXESS,
+The Economic Misfit, FindAPhD or Bank of England careers, click it on a list to import the jobs
+shown, or on one job's page to import it with its deadline. It reads only the page you are viewing
+and makes no requests of its own. Other websites get a general reader; add dedicated ones in
+`site/sites.js`. Imported jobs are kept in your browser only: they are not uploaded, published or
+shared, and they are not scored. Choose one or more areas with the buttons above the list.
 
 ## Keys
 Online: add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` as repository secrets
