@@ -22,21 +22,24 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 #paste:focus{border-color:var(--acc);outline:none}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px}
 .due{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0;font-size:14px}.due button,.due input{padding:2px 8px;font-size:12px}
 .bm{display:inline-block;background:var(--acc);color:var(--bg);border-radius:7px;padding:5px 12px;font-weight:600;text-decoration:none}
-#sources{margin-bottom:4px}#sourcehelp{margin:0 0 14px}.empty{border:1px dashed var(--line);border-radius:10px;padding:4px 14px 14px;font-size:14px}
-#areas{margin:-6px 0 12px}.sites{display:flex;flex-wrap:wrap;gap:4px 14px;padding-left:0;list-style:none;font-size:14px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:4px 14px 14px;font-size:14px}
+.menus{margin:0 0 6px;align-items:flex-start}.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--acc);border-radius:7px;padding:7px 12px;font-size:14px;font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.options{position:absolute;z-index:2;top:calc(100% + 4px);left:0;display:flex;flex-direction:column;gap:2px;min-width:230px;max-width:calc(100vw - 32px);max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px;box-shadow:0 8px 24px #0005}
+.options button{text-align:left;border-color:transparent;white-space:nowrap}#sourcehelp{margin:0 0 14px}
+.sites{display:flex;flex-wrap:wrap;gap:4px 14px;padding-left:0;list-style:none;font-size:14px}
 .adz{display:inline-block;min-width:116px;min-height:23px;font-weight:600}
 </style></head><body><main>
 <h1>Radar</h1><div class="mute" id="meta">Loading…</div><div id="banner"></div>
 <details class="import" id="importer"><summary>Import jobs from other websites (only you see them)</summary>
-<p><b>1.</b> Drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a><br>
-<span class="mute">If you saved it before Academic Positions was added, delete that bookmark and drag this one.</span></p>
+<p><b>1.</b> Drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a></p>
 <p><b>2.</b> Open a website, search as usual, and click the bookmark:</p>
 <ul class="sites">
 <li><a href="https://www.jobs.ac.uk/search/?keywords=economics&amp;location=London" target="_blank" rel="noopener noreferrer">jobs.ac.uk</a></li>
-<li><a href="https://academicpositions.com/jobs/field/economics" target="_blank" rel="noopener noreferrer">Academic Positions</a> (<a href="https://academicpositions.com/jobs/position/research-assistant/field/economics" target="_blank" rel="noopener noreferrer">research assistant</a>)</li>
 <li><a href="https://inomics.com/top/jobs" target="_blank" rel="noopener noreferrer">INOMICS</a></li>
 <li><a href="https://econjobmarket.org/positions" target="_blank" rel="noopener noreferrer">EconJobMarket</a> (<a href="https://econjobmarket.org/market" target="_blank" rel="noopener noreferrer">RA and pre-docs</a>)</li>
-<li><a href="https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=keywords%3Aeconomics" target="_blank" rel="noopener noreferrer">EURAXESS</a></li>
+<li><a href="https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=job_research_field%3A117" target="_blank" rel="noopener noreferrer">EURAXESS</a></li>
 <li><a href="https://theeconomicmisfit.com/econjobboard/" target="_blank" rel="noopener noreferrer">The Economic Misfit</a></li>
 <li><a href="https://www.findaphd.com/phds/?Keywords=economics" target="_blank" rel="noopener noreferrer">FindAPhD</a></li>
 <li><a href="https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?keyword=economics" target="_blank" rel="noopener noreferrer">Bank of England careers</a></li>
@@ -51,6 +54,8 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <li>Click the box below and press <b>Ctrl+V</b>.</li></ol>
 <div id="paste" contenteditable="true" role="textbox" aria-label="Paste jobs here" spellcheck="false">Click here and press Ctrl+V</div>
 <div class="row"><label>Or load a saved alert e-mail or web page (.eml, .html): <input type="file" id="file" accept=".eml,.html,.htm"></label></div></details>
+<div class="row"><button type="button" id="save">Save my imported jobs to a file</button>
+<label>Load that file in another browser: <input type="file" id="load" accept=".json"></label></div>
 <div class="row"><button type="button" id="clear">Remove all imported jobs</button></div>
 <p id="result" role="status"></p>
 <p class="mute">Imported jobs are saved in this browser only. They are not uploaded or shown to other visitors.</p></details>
@@ -62,9 +67,11 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <label><input type="checkbox" id="fresh">New (7 days)</label>
 <label><input type="checkbox" id="sponsor">Employer on the sponsor register</label>
 </div>
-<div class="filters" id="sources" role="group" aria-label="Source"></div>
-<p class="mute" id="sourcehelp">Loaded automatically: Adzuna and The Economic Misfit. The other websites show only the jobs you import in this browser. Click one to see how.</p>
-<div class="filters" id="areas" role="group" aria-label="Areas: choose one or more"></div>
+<div class="filters menus">
+<details class="menu" id="sourcemenu"><summary>Sources</summary><div class="options" id="sources" role="group" aria-label="Sources"></div></details>
+<details class="menu" id="areamenu"><summary>Area</summary><div class="options" id="areas" role="group" aria-label="Area"></div></details>
+</div>
+<p class="mute" id="sourcehelp">Loaded automatically: Adzuna and The Economic Misfit. Jobs from other websites are private: you only see them in the browser where they were loaded.</p>
 <div class="mute" id="count"></div><div id="list"></div>
 <footer class="mute"><p id="status"></p>
 <p>Only economics jobs are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
