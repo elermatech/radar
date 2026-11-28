@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Usage:  python run.py update   (download and score)
+          python run.py dedupe   (remove repeated adverts from the saved jobs; no downloads)
           python run.py serve    (open http://localhost:8000)"""
-import datetime as dt, functools, http.server, json, os, pathlib, re, sys
+import datetime as dt, functools, http.server, json, os, pathlib, sys
 import yaml
 from radar import sources, sponsors
 from radar.score import score
 from radar.deadline import from_text
+from radar.dedupe import exact_key, merge
+from radar.model import Job
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "site" / "offers.json"
@@ -21,7 +24,7 @@ def load_env():
 
 def process(jobs, cfg, seen, today):
     """Score, filter, de-duplicate and record when each job was first seen."""
-    best, ids = {}, set()
+    relevant, ids = [], set()
     limit = (today - dt.timedelta(days=cfg["search"]["max_age_days"])).isoformat()
     for j in jobs:
         if j.uid in ids or not j.url.startswith(("https://", "http://")):
@@ -35,12 +38,26 @@ def process(jobs, cfg, seen, today):
         j.score, j.reasons = score(j, cfg)
         if j.score < cfg["scoring"]["min_score"]:
             continue
-        key = tuple(re.sub(r"\W+", "", s.lower()) for s in (j.title, j.employer, j.location.split(",")[0]))
-        if key not in best or len(j.description) > len(best[key].description):
-            best[key] = j
-    for key, j in best.items():
-        j.first_seen = seen.setdefault("|".join(key), today.isoformat())
-    return sorted(best.values(), key=lambda j: (-j.score, j.title))
+        relevant.append(j)
+    result = []
+    for j, copies in merge(relevant):
+        keys = [exact_key(c) for c in copies]
+        first = min((seen[k] for k in keys if k in seen), default=today.isoformat())
+        seen.update(dict.fromkeys(keys, first))
+        j.first_seen = first
+        result.append(j)
+    return sorted(result, key=lambda j: (-j.score, j.title))
+
+def dedupe():
+    """Apply the repeated-advert filter to the saved jobs, without downloading anything."""
+    data = json.loads(OUT.read_text(encoding="utf-8"))
+    before, result = len(data["jobs"]), []
+    for j, copies in merge([Job(**x) for x in data["jobs"]]):
+        j.first_seen = min((c.first_seen for c in copies if c.first_seen), default=j.first_seen)
+        result.append(j)
+    data["jobs"] = [j.to_dict() for j in sorted(result, key=lambda j: (-j.score, j.title))]
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{before - len(result)} repeated adverts removed; {len(result)} jobs left")
 
 def update():
     load_env()
@@ -87,4 +104,4 @@ def serve():
     http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
 
 if __name__ == "__main__":
-    {"update": update, "serve": serve}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
+    {"update": update, "dedupe": dedupe, "serve": serve}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
