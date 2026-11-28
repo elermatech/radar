@@ -20,10 +20,15 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 .import summary{cursor:pointer;font-weight:600}.import ol{padding-left:20px;font-size:14px}
 #paste{border:2px dashed var(--line);border-radius:8px;padding:14px;min-height:54px;color:var(--mute);font-size:14px}
 #paste:focus{border-color:var(--acc);outline:none}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.due{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0;font-size:14px}.due button,.due input{padding:2px 8px;font-size:12px}
+.bm{display:inline-block;background:var(--acc);color:var(--bg);border-radius:7px;padding:5px 12px;font-weight:600;text-decoration:none}
 .adz{display:inline-block;min-width:116px;min-height:23px;font-weight:600}
 </style></head><body><main>
 <h1>Radar</h1><div class="mute" id="meta">Loading…</div><div id="banner"></div>
 <details class="import" id="importer"><summary>Import jobs.ac.uk jobs (only you see them)</summary>
+<p><b>One click:</b> drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a></p>
+<p>Then open <a href="https://www.jobs.ac.uk/?location=London" target="_blank" rel="noopener noreferrer">London jobs on jobs.ac.uk</a> and click the bookmark. The jobs on that page appear here with their deadlines. Repeat on each page you want.</p>
+<p><b>Or copy and paste:</b></p>
 <ol><li><a href="https://www.jobs.ac.uk/" target="_blank" rel="noopener noreferrer">Open jobs.ac.uk</a> and search or browse.</li>
 <li>With the mouse, select the job cards you want (title and details) and press <b>Ctrl+C</b>.</li>
 <li>Click the box below and press <b>Ctrl+V</b>.</li></ol>
@@ -46,7 +51,7 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <p>Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a>. jobs.ac.uk jobs appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
 <p>“On sponsor register” means the employer name matches a Skilled Worker licence holder. It does not guarantee this role is sponsored. No label does not mean the employer cannot sponsor.</p>
 <p>Also check (not collected automatically): <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a> · <a href="https://www.bankofengland.co.uk/careers">Bank of England</a> · <a href="https://www.jobs.ac.uk/">jobs.ac.uk</a></p></footer>
-</main><script src="import.js"></script><script>
+</main><script src="import.js"></script><script src="extras.js"></script><script>
 const $=id=>document.getElementById(id);
 let jobs=[],online=[],imported=[],marks={};
 const today=new Date().toISOString().slice(0,10);
@@ -63,7 +68,7 @@ function render(){
   &&(+$('min').value===0||j.score>=+$('min').value)&&(!$('src').value||j.source===$('src').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
  const s=$('sort').value;
- r.sort((a,b)=>s==='score'?(b.score??101)-(a.score??101):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ r.sort((a,b)=>s==='score'?(b.score??101)-(a.score??101):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(due(a)||'9999').localeCompare(due(b)||'9999'));
  $('count').textContent=r.length+' jobs';$('list').replaceChildren(...r.map(card));
 }
 function card(j){
@@ -73,8 +78,9 @@ function card(j){
  const info=[];
  if(!j.salary_estimated&&(j.salary_min||j.salary_max))info.push([...new Set([j.salary_min,j.salary_max].filter(Boolean).map(money))].join('–')+(j.salary_estimated?' (estimated)':''));
  if(j.salary_text)info.push(j.salary_text);
- if(j.posted)info.push('posted '+j.posted);if(j.deadline)info.push('closes '+j.deadline);
+ if(j.posted)info.push('posted '+j.posted);
  if(info.length)b.append(el('div',info.join(' · '),'mute'));
+ b.append(deadlineRow(j));
  const t=el('div','','tags');if(j.sponsor)t.append(el('span','✓ on sponsor register','tag'));
  j.reasons.forEach(([k,p])=>t.append(el('span',k+(p>0?' +':' ')+p,'tag'+(p<0?' neg':''))));b.append(t);
  if(j.description){const d=el('details');d.append(el('summary','Excerpt'),el('p',j.description));b.append(d)}
@@ -91,8 +97,9 @@ function refresh(){
  $('src').value=[...$('src').options].some(o=>o.value===keep)?keep:'';render();
 }
 function store(){try{localStorage.setItem('radar-imported',JSON.stringify(imported));return true}catch(e){return false}}
-function importHtml(html){
+function importHtml(html,strict){
  const r=JobsAcImport.parse(html||''),box=$('result');
+ if(strict&&r.guessed)r.jobs=[];
  if(!r.jobs.length){box.textContent=r.outside?'Only jobs outside England were found, so nothing was imported.':'No jobs.ac.uk job links found. Select the job cards on the page (not just plain text) and copy again.';return}
  const known=new Set(imported.map(j=>j.uid)),fresh=r.jobs.filter(j=>!known.has(j.uid));
  imported=[...fresh,...imported];
@@ -106,6 +113,7 @@ $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
  importHtml(/\.eml$/i.test(f.name)?JobsAcImport.emailHtml(text):text);e.target.value=''});
 $('clear').onclick=()=>{imported=[];store();$('result').textContent='Imported jobs removed.';refresh()};
 refresh();
+setUpExtras();
 fetch('offers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  online=d.jobs;$('meta').textContent='Economics jobs in England · updated '+d.updated.replace('T',' ').slice(0,16)+' UTC';
  if(d.demo)$('banner').append(el('div','DEMO: fictional jobs.','demo'));
