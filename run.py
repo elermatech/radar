@@ -8,6 +8,7 @@ from radar import sources, sponsors
 from radar.score import score
 from radar.deadline import from_text
 from radar.dedupe import exact_key, merge
+from radar.econ import is_econ
 from radar.model import Job
 
 ROOT = pathlib.Path(__file__).parent
@@ -36,6 +37,7 @@ def process(jobs, cfg, seen, today):
         if (j.deadline and j.deadline < today.isoformat()) or (j.posted and j.posted < limit):
             continue
         j.score, j.reasons = score(j, cfg)
+        j.econ = is_econ(j.title, j.employer, j.description)
         if j.score < cfg["scoring"]["min_score"]:
             continue
         relevant.append(j)
@@ -54,6 +56,8 @@ def dedupe():
     before, result = len(data["jobs"]), []
     for j, copies in merge([Job(**x) for x in data["jobs"]]):
         j.first_seen = min((c.first_seen for c in copies if c.first_seen), default=j.first_seen)
+        if j.econ is None:       # saved before this filter: only the matched words are left
+            j.econ = is_econ(j.title, j.employer, " . ".join(r[0] for r in j.reasons))
         result.append(j)
     data["jobs"] = [j.to_dict() for j in sorted(result, key=lambda j: (-j.score, j.title))]
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
