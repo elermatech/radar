@@ -1,6 +1,6 @@
 # Radar: economics jobs
 
-A small static job board. A daily script searches Adzuna for UK jobs, scores them
+A small static job board. A daily script searches Adzuna for UK jobs, reads one job feed, scores them
 by keyword (`profile.yaml`), removes repeated adverts and builds the site.
 Only the job facts (title, employer, location, date, advertised salary) and a link to the advert are published.
 
@@ -8,6 +8,7 @@ Only the job facts (title, employer, location, date, advertised salary) and a li
 Jobs by [Adzuna](https://www.adzuna.co.uk), through its official API. It needs a free key.
 Each update makes at most 20 API calls (`adzuna` in `profile.yaml`).
 Advertised salaries are shown when the advert gives one; estimated salaries are not published.
+It also reads the RSS job feed that [The Economic Misfit](https://theeconomicmisfit.com/econjobboard/) offers on its job board.
 
 ## Other websites (private import)
 Drag "Send to Radar" to your bookmarks bar. On jobs.ac.uk, INOMICS, EconJobMarket, EURAXESS,
@@ -17,9 +18,12 @@ and makes no requests of its own. Other websites get a general reader; add dedic
 `site/sites.js`. Imported jobs are kept in your browser only: they are not uploaded, published or
 shared, and they are not scored. Choose one or more areas with the buttons above the list.
 
-"Economics only" (on by default) hides jobs whose advert does not talk about economics. The name
-"London School of Economics" does not count. A job you import from its own page is always shown.
-The words are in `radar/econ.py` and `site/sites.js`.
+## Only economics jobs
+Radar shows a job when its title is about economics, or when it is a research or analysis role whose
+advert clearly works on economics (or whose employer is an economics organisation). School teaching and
+tutoring are left out; university posts stay. "A degree in economics or similar" is not enough, and
+names such as "London School of Economics" do not count. The patterns are in `radar/econ.py` and
+`site/sites.js`. The one exception: a job you import from its own page was picked by you, so it is added.
 
 ## Keys
 Online: add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` as repository secrets
