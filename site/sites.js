@@ -162,7 +162,8 @@
         };
       } }
     ,
-    { host: /(^|\.)academicpositions\.com$/, name: 'Academic Positions', id: /^\/ad\/[^?#]*\/(\d+)\/?$/, prefix: 'ap:',
+    { host: /(^|\.)academicpositions\.com$/, name: 'Academic Positions', blocked: true,   // its terms do not allow saving its content
+      id: /^\/ad\/[^?#]*\/(\d+)\/?$/, prefix: 'ap:',
       read: (card, today) => {
         const i = card.l.indexOf(card.h);
         const closing = card.l.find(r => /^Closing (on|in)\b/i.test(r)) || '';
@@ -243,6 +244,7 @@
   function fromBookmark(payload, today) {
     today = today || new Date().toISOString().slice(0, 10);
     const host = String(payload && payload.host || ''), site = siteFor(host), out = new Map();
+    if (site.blocked) return { jobs: [], expired: 0, site: site.name, blocked: true };
     let expired = 0;
     const add = (job, where, econ) => {
       if (!job.title || NOT_A_JOB.test(job.title.trim())) return;
