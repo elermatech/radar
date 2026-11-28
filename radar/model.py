@@ -21,7 +21,8 @@ class Job:
     first_seen: str | None = None
     deadline_from_text: bool = False
     nation: str | None = None      # Adzuna: England, Scotland, Wales...
-    econ: bool | None = None       # does the advert talk about economics?
+    econ: bool | None = None       # is it really about economics? see radar/econ.py
+    rules: int = 0                 # version of those rules used for econ
 
     def to_dict(self):
         d = asdict(self)
