@@ -1,4 +1,4 @@
-/* Deadlines, and the one-click "Send to Radar" bookmark for jobs.ac.uk. */
+/* Deadlines, areas, and the one-click "Send to Radar" bookmark for job websites. */
 const SITE = 'https://elermatech.github.io/radar/';
 let myDates = {};
 try { myDates = JSON.parse(localStorage.getItem('radar-deadlines')) || {}; } catch (e) {}
@@ -36,7 +36,8 @@ function deadlineRow(j) {
     row.append(el('strong', 'Deadline: ' + niceDate(date)), el('span', note, 'mute'));
   } else {
     row.append(el('strong', 'Deadline: not available'),
-      el('span', j.source === 'Adzuna' ? 'not supplied by Adzuna: check the advert' : 'check the advert', 'mute'));
+      el('span', j.source === 'Adzuna' ? 'not supplied by Adzuna: check the advert'
+        : 'open the advert and click Send to Radar there, or add it yourself', 'mute'));
   }
   if (!j.deadline) {
     const open = el('button', date ? 'Change date' : 'Add date');
@@ -59,33 +60,163 @@ function deadlineRow(j) {
   return row;
 }
 
-/* Runs on jobs.ac.uk when you click the bookmark. It reads only the job cards on the page you are viewing. */
+/* Runs on a job website when you click the bookmark. It reads only the page you are viewing:
+   the job cards of a list, or the details of one job. It makes no requests of its own. */
 function sendToRadar(site) {
-  const links = [...document.querySelectorAll('a[href*="/job/"]')];
-  if (!/(^|\.)jobs\.ac\.uk$/.test(location.hostname) || !links.length) {
-    alert('Open a jobs.ac.uk page that lists jobs, then click this bookmark.');
+  const JOB = /\/job\/[^\/?#]+|\/jobs\/\d+\/?($|[?#])|\/(positions?|vacancy|vacancies)\/[^\/?#]*\d|\/jobs\/preview\/\d+|\/phds\/(project|program)\/|\/20\d\d\/\d\d\/\d\d\/[^\/?#]+|#ad-\d+$/i;
+  const clean = s => String(s || '').replace(/[ \t]+/g, ' ').trim();
+  const rows = (text, max) => String(text || '').split('\n').map(r => clean(r).slice(0, 250)).filter(Boolean).slice(0, max);
+  const send = data => {
+    const packed = encodeURIComponent(JSON.stringify(data));
+    if (packed.length > 1900000) { alert('This page is too large to send. Show fewer jobs per page and try again.'); return; }
+    window.open(site + '#radar=' + packed, 'radar');
+  };
+
+  if (JOB.test(location.pathname)) {
+    let ld = null;
+    const visit = x => {
+      if (Array.isArray(x)) return x.forEach(visit);
+      if (!x || typeof x !== 'object') return;
+      if (x['@graph']) visit(x['@graph']);
+      if (![].concat(x['@type']).includes('JobPosting')) return;
+      const places = [].concat(x.jobLocation || []).map(l => {
+        const a = l && l.address || {};
+        return { city: a.addressLocality, region: a.addressRegion, country: a.addressCountry && a.addressCountry.name || a.addressCountry };
+      });
+      ld = ld || {};
+      ld.title = ld.title || x.title;
+      ld.employer = ld.employer || x.hiringOrganization && x.hiringOrganization.name;
+      ld.posted = ld.posted || x.datePosted;
+      ld.closes = ld.closes || x.validThrough;
+      if (!ld.places || places.some(p => p.country)) ld.places = places;
+    };
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(n => {
+      try { visit(JSON.parse(n.textContent)); } catch (e) {}
+    });
+    const all = rows(document.body.innerText, 2000), facts = [];
+    all.forEach((r, i) => {
+      if (facts.length < 12 && /(deadline|closing date|apply before|applications? close|closes)/i.test(r)) facts.push(r, all[i + 1] || '');
+    });
+    const heading = document.querySelector('h1') || document.querySelector('h2');
+    send({ host: location.hostname, job: { u: location.href, t: clean(heading ? heading.innerText : document.title), f: facts, ld } });
     return;
   }
-  const html = links.map(link => {
-    const copy = link.cloneNode(true);
-    copy.querySelectorAll('svg,img,script,style').forEach(n => n.remove());
-    [copy, ...copy.querySelectorAll('*')].forEach(n => [...n.attributes].forEach(a => {
-      if (a.name !== 'href') n.removeAttribute(a.name);
-    }));
-    return copy.outerHTML;
-  }).join('');
-  window.open(site + '#jobsac=' + encodeURIComponent(html), 'radar');
+
+  const keyOf = a => {
+    if (a.hostname !== location.hostname || !JOB.test(a.href) || a.closest('nav,footer')) return null;
+    return /#ad-\d+$/.test(a.href) ? a.href : a.href.split('#')[0];
+  };
+  const groups = new Map();
+  document.querySelectorAll('a[href]').forEach(a => {
+    const key = keyOf(a);
+    if (!key) return;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(a);
+  });
+  if (!groups.size) {
+    alert('No job links found here. Open a page that lists jobs, or the page of one job, then click this bookmark.');
+    return;
+  }
+  const cards = [...groups].slice(0, 300).map(([key, anchors]) => {
+    let box = null, text = '', link = '';
+    anchors.forEach(a => {
+      let node = a;
+      while (node.parentElement && node.parentElement !== document.body && node.parentElement.innerText.length <= 3000 &&
+             [...node.parentElement.querySelectorAll('a[href]')].every(x => [null, key].includes(keyOf(x)))) node = node.parentElement;
+      if (!box || node.innerText.length > text.length) { box = node; text = node.innerText; }
+      if (!link) link = clean(a.innerText);
+    });
+    const head = box.querySelector('h1,h2,h3,h4,h5');
+    const marks = [...box.querySelectorAll('.negative,.positive,.bg-info,[class*="company"],[class*="location"],[class*="label--highlight"],[class*="col-md-"],time[datetime]')]
+      .slice(0, 12).map(n => n.tagName === 'TIME' ? ['time', n.getAttribute('datetime')]
+        : [String(n.getAttribute('class')), rows(n.innerText, 6).join('\n')]);
+    return { u: key, a: link.slice(0, 250), h: head ? clean(head.innerText).slice(0, 250) : '', l: rows(text, 30), m: marks };
+  });
+  send({ host: location.hostname, cards });
 }
 
 /* The jobs arrive after the # sign, which browsers do not send to any server. */
 function receiveFromBookmark() {
-  if (!location.hash.startsWith('#jobsac=')) return;
-  let html = '';
-  try { html = decodeURIComponent(location.hash.slice(8)); } catch (e) {}
+  const m = /^#(radar|jobsac)=/.exec(location.hash);
+  if (!m) return;
+  let data = '';
+  try { data = decodeURIComponent(location.hash.slice(m[0].length)); } catch (e) {}
   history.replaceState(null, '', location.pathname + location.search);
+  if (data.length >= 2e6) data = '';
   $('importer').open = true;
-  importHtml(html.length < 2e6 ? html : '', true);
+  if (m[1] === 'jobsac') importHtml(data, true);          // bookmarks saved before other websites were added
+  else {
+    let payload = null;
+    try { payload = JSON.parse(data); } catch (e) {}
+    importFromSite(payload);
+  }
   $('result').scrollIntoView({ block: 'center' });
+}
+
+function importFromSite(payload) {
+  const r = RadarSites.fromBookmark(payload, today);
+  if (!r.jobs.length) {
+    $('result').textContent = r.expired ? 'Nothing imported: the deadline of ' + r.expired + ' job(s) has passed.'
+      : 'No jobs could be read from that page.';
+    return;
+  }
+  const count = addImported(r.jobs, r.single);
+  $('result').textContent = r.site + ': ' + count.added + ' new job(s), ' + count.known + ' already there' +
+    (r.single && count.known ? ' (details updated)' : '') + '.' +
+    (r.expired ? ' ' + r.expired + ' with a passed deadline skipped.' : '') +
+    (r.single && !r.jobs[0].deadline ? ' No deadline was found on that page.' : '') +
+    (r.unknown ? ' This website has no dedicated reader yet: please check the details.' : '') +
+    (count.saved ? '' : ' This browser could not save them: they will disappear when you close the page.');
+}
+
+/* New jobs go first. For jobs already there, empty details are filled in; a job's own page can correct the deadline.
+   The list is read again from storage so that other open Radar tabs are not overwritten. */
+function addImported(found, single) {
+  try {
+    const stored = JSON.parse(localStorage.getItem('radar-imported'));
+    if (stored) imported = stored.filter(j => !j.deadline || j.deadline >= today);
+  } catch (e) {}
+  const known = new Map(imported.map(j => [j.uid, j])), fresh = [];
+  found.forEach(j => {
+    const old = known.get(j.uid);
+    if (!old) { fresh.push(j); return; }
+    ['title', 'employer', 'location', 'salary_text', 'note', 'posted'].forEach(k => { if (j[k] && !old[k]) old[k] = j[k]; });
+    if (j.deadline && (single || !old.deadline)) {
+      old.deadline = j.deadline;
+      old.deadline_from_text = j.deadline_from_text;
+    }
+  });
+  imported = [...fresh, ...imported];
+  const saved = store();
+  $('view').value = 'open';
+  refresh();
+  return { added: fresh.length, known: found.length - fresh.length, saved };
+}
+
+/* ---------- area buttons: pick as many as you like ---------- */
+let chosenAreas = new Set();
+try { chosenAreas = new Set(JSON.parse(localStorage.getItem('radar-areas')) || []); } catch (e) {}
+
+const inChosenArea = j => !chosenAreas.size || RadarSites.areasOf(j).some(a => chosenAreas.has(a));
+
+function drawAreas(list) {
+  const count = {};
+  list.forEach(j => RadarSites.areasOf(j).forEach(a => { count[a] = (count[a] || 0) + 1; }));
+  const button = (label, pressed, onclick) => {
+    const b = el('button', label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', pressed);
+    b.onclick = () => {
+      onclick();
+      try { localStorage.setItem('radar-areas', JSON.stringify([...chosenAreas])); } catch (e) {}
+      render();
+    };
+    return b;
+  };
+  $('areas').replaceChildren(button('All areas', !chosenAreas.size, () => chosenAreas.clear()),
+    ...RadarSites.AREAS.filter(([key]) => count[key] || chosenAreas.has(key)).map(([key, name]) =>
+      button(name + ' (' + (count[key] || 0) + ')', chosenAreas.has(key),
+        () => { chosenAreas.has(key) ? chosenAreas.delete(key) : chosenAreas.add(key); })));
 }
 
 function setUpExtras() {
@@ -93,7 +224,7 @@ function setUpExtras() {
   bookmark.href = 'javascript:' + encodeURIComponent('(' + sendToRadar + ')(' + JSON.stringify(SITE) + ')');
   bookmark.onclick = e => {
     e.preventDefault();
-    $('result').textContent = 'Do not click it here: drag it to your bookmarks bar, then use it on jobs.ac.uk.';
+    $('result').textContent = 'Do not click it here: drag it to your bookmarks bar, then use it on a job website.';
   };
   addEventListener('hashchange', receiveFromBookmark);
   receiveFromBookmark();
