@@ -20,6 +20,7 @@ class Job:
     sponsor: bool | None = None
     first_seen: str | None = None
     deadline_from_text: bool = False
+    nation: str | None = None      # Adzuna: England, Scotland, Wales...
 
     def to_dict(self):
         d = asdict(self)
