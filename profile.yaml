@@ -1,5 +1,5 @@
-# Edita este fichero para cambiar qué se busca y cómo se puntúa.
-# No pongas datos personales: si el repositorio es público, se verá.
+# Edit this file to change what is collected and how it is scored.
+# This repository is public: do not add personal data.
 search:
   queries:
     - economist
@@ -12,17 +12,22 @@ search:
     - economic modelling
     - policy analyst economics
     - economic consultant
-  locations: [London, Cambridge, Oxford, Birmingham, Manchester, Leeds, Bristol]
+  locations: [London]      # used by the optional Reed source only
   radius_miles: 15
   max_age_days: 45
 
 scoring:
-  # Cada término cuenta una vez. En el título vale el doble.
+  # Each term counts once. Double weight in the title.
   keywords:
+    economics: 10
+    economic consult: 10
+    economic impact: 8
+    economic analysis: 8
+    health economic: 8
     monetary policy: 18
     central bank: 12
     time series: 16
-    econometric: 16     # incluye econometrician y econometrics
+    econometric: 16     # includes econometrician and econometrics
     forecasting: 10
     macroeconom: 14
     macro research: 12
@@ -36,7 +41,7 @@ scoring:
     python: 4
     stata: 4
     public policy: 6
-  # Solo se miran en el título
+  # Title only
   title_penalties:
     senior: -20
     lead: -20
@@ -50,7 +55,7 @@ scoring:
     apprentice: -40
     sales: -30
     recruitment consultant: -50
-  # Se miran en título y descripción
+  # Title and description
   text_penalties:
     phd required: -30
     phd is required: -30
@@ -64,19 +69,22 @@ scoring:
     msc: 6
     master's: 6
   london_bonus: 8
-  # Puntos "brutos" que equivalen a 100
+  # Raw points equal to a score of 100
   full_score: 80
   min_score: 20
 
-# Empleadores que publican en un ATS con API pública (greenhouse, lever o ashby).
-# El "token" es la parte final de la URL de su portal. Compruébalo antes de añadirlo.
-# Ejemplo:  - {ats: greenhouse, token: nombre-en-la-url, name: Nombre visible}
-company_boards: []
+# Adzuna API (free key). Each query/area pair is one call. "" means the whole UK
+# (only jobs located in England are kept). Check the limits shown in your Adzuna account.
+adzuna:
+  areas: [London, ""]
+  max_calls_per_run: 20
 
-# Feeds RSS de vacantes (varias universidades inglesas los ofrecen).
-rss_feeds:
-  - {name: University of Surrey (Economics), url: "https://jobs.surrey.ac.uk/rss/rss.aspx?cat=508", location: Guildford}
-  - {name: University of Nottingham, url: "https://jobs.nottingham.ac.uk/rss/rss.aspx?cat=607", location: Nottingham}
-  - {name: University of Bath (Economics), url: "https://www.bath.ac.uk/jobs/rss/rss.aspx?cat=364", location: Bath}
+# Optional: employer careers sites built on Teamtailor (public feed at /jobs.rss).
+# Add one only if the employer's terms allow it. Format: {name: X, url: "https://.../jobs.rss"}
+teamtailor_feeds: []
+# Optional: employers on greenhouse, lever or ashby
+company_boards: []
+# Optional: other RSS feeds (check their reuse terms first)
+rss_feeds: []
 
 sponsor_check: true

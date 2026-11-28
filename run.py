@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Uso:  python run.py update   (descarga y puntúa)
-        python run.py serve    (abre la web en http://localhost:8000)"""
+"""Usage:  python run.py update   (download and score)
+          python run.py serve    (open http://localhost:8000)"""
 import datetime as dt, functools, http.server, json, os, pathlib, re, sys
 import yaml
 from radar import sources, sponsors
@@ -19,7 +19,7 @@ def load_env():
                 os.environ.setdefault(k.strip(), v.strip())
 
 def process(jobs, cfg, seen, today):
-    """Puntúa, filtra, elimina duplicados y marca la fecha de primera aparición."""
+    """Score, filter, de-duplicate and record when each job was first seen."""
     best, ids = {}, set()
     limit = (today - dt.timedelta(days=cfg["search"]["max_age_days"])).isoformat()
     for j in jobs:
@@ -43,42 +43,43 @@ def update():
     cfg = yaml.safe_load((ROOT / "profile.yaml").read_text(encoding="utf-8"))
     jobs, status = [], {}
     for name, fn in sources.SOURCES.items():
-        if name == "Portales de empresa" and not cfg.get("company_boards"):
-            continue
+        setting = {"Employer feeds": "teamtailor_feeds", "Company boards": "company_boards", "RSS": "rss_feeds"}.get(name)
+        if setting and not cfg.get(setting):
+            continue                    # nothing configured
         needs = {"Adzuna": "ADZUNA_APP_ID", "Reed": "REED_API_KEY"}.get(name)
         if needs and not os.getenv(needs):
-            continue                    # fuente opcional: se omite sin clave
+            continue                    # optional source: skipped without a key
         found = []
         try:
             for j in fn(cfg):
                 found.append(j)
             status[name] = f"ok ({len(found)})"
-        except Exception as e:          # nunca imprimimos la URL: lleva la clave
+        except Exception as e:          # never print the URL: it contains the key
             msg = str(e) if isinstance(e, RuntimeError) else type(e).__name__
-            status[name] = f"error: {msg} ({len(found)} recuperadas)"
+            status[name] = f"error: {msg} ({len(found)} fetched)"
         print(f"{name}: {status[name]}")
         jobs += found
     if not jobs:
-        sys.exit("Ninguna fuente ha devuelto ofertas; conservo la web anterior.")
+        sys.exit("No source returned any jobs; keeping the previous site.")
     seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else {}
     result = process(jobs, cfg, seen, dt.date.today())
     if cfg.get("sponsor_check"):
         try:
             reg = sponsors.load()
             for j in result:
-                # None = no verificable; nunca afirmamos que NO patrocine
+                # None = unknown; we never claim an employer cannot sponsor
                 j.sponsor = True if sponsors.normalise(j.employer) in reg else None
         except Exception as e:
-            print(f"Registro de patrocinadores no disponible: {type(e).__name__}")
+            print(f"Sponsor register unavailable: {type(e).__name__}")
     OUT.write_text(json.dumps({"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "demo": False, "sources": status, "jobs": [j.to_dict() for j in result]}, ensure_ascii=False, indent=1), encoding="utf-8")
     SEEN.parent.mkdir(exist_ok=True)
     SEEN.write_text(json.dumps(seen, indent=0), encoding="utf-8")
-    print(f"{len(result)} ofertas relevantes -> {OUT}")
+    print(f"{len(result)} relevant jobs -> {OUT}")
 
 def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "site"))
-    print("Abre http://localhost:8000  (Ctrl+C para salir)")
+    print("Open http://localhost:8000  (Ctrl+C to quit)")
     http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler).serve_forever()
 
 if __name__ == "__main__":

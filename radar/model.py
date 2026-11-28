@@ -13,7 +13,7 @@ class Job:
     salary_min: float | None = None
     salary_max: float | None = None
     salary_estimated: bool = False
-    posted: str | None = None      # AAAA-MM-DD
+    posted: str | None = None      # YYYY-MM-DD
     deadline: str | None = None
     score: int = 0
     reasons: list = field(default_factory=list)
@@ -22,7 +22,9 @@ class Job:
 
     def to_dict(self):
         d = asdict(self)
-        d["description"] = self.description[:400]
+        d["description"] = ""   # advert text is used for scoring only, never published
+        if self.salary_estimated:   # do not publish predicted salaries
+            d["salary_min"] = d["salary_max"] = None
         return d
 
 def clean(text):

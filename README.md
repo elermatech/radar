@@ -1,49 +1,33 @@
-# Radar: ofertas de economía y macro en Inglaterra
+# Radar: economics jobs in England
 
-Recoge ofertas, las puntúa según `profile.yaml`, y las muestra en una web estática.
+A small static job board. A daily script reads employers' public job feeds, keeps
+jobs in England, scores them by keyword (`profile.yaml`) and builds the site.
+Only the job facts (title, employer, location, date, advertised salary) and a link to the advert are published.
 
-## En Windows (doble clic)
-1. `1_Actualizar.bat`: la primera vez instala lo necesario y abre `.env` para tus claves.
-2. `2_Abrir_web.bat`: abre la web. Deja la ventana abierta mientras la usas.
+## Sources
+Jobs by [Adzuna](https://www.adzuna.co.uk), through its official API. It needs a free key.
+Each update makes at most 20 API calls (`adzuna` in `profile.yaml`).
+Advertised salaries are shown when the advert gives one; estimated salaries are not published.
 
-## Puesta en marcha manual
-1. Instala Python 3.10 o posterior.
-2. Pide la clave de Reed: https://www.reed.co.uk/developers/jobseeker
-   Adzuna es opcional y está desactivada: su acceso completo requiere tarjeta y un plan.
-3. En esta carpeta:
+## jobs.ac.uk (private import)
+Open "Import jobs.ac.uk jobs", copy job cards on jobs.ac.uk and paste them in the box,
+or load a saved alert e-mail (.eml). Imported jobs are kept in your browser only: they are
+not uploaded, published or shared, and they are not scored. This also works by opening
+`site/index.html` directly. The online site and the local file keep separate lists.
 
-       python -m venv .venv
-       source .venv/bin/activate        # Windows: .venv\Scripts\activate
-       pip install -r requirements.txt
-       cp .env.example .env             # Windows: copy .env.example .env
-       # escribe tus claves dentro de .env
-       python run.py update
-       python run.py serve              # http://localhost:8000
+## Keys
+Online: add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` as repository secrets
+(Settings > Secrets and variables > Actions). On your computer: put them in `.env`.
+Never commit `.env` or paste keys into a file in this repository.
 
-Al principio `site/offers.json` contiene datos FICTICIOS de demostración;
-el primer `update` los sustituye.
+## Run locally
+    pip install -r requirements.txt
+    python run.py update
+    python run.py serve      # http://localhost:8000
 
-## Actualización diaria en GitHub (opcional)
-1. Antes de subirlo, ejecuta `update` una vez para no publicar la demo.
-2. Crea un repositorio y sube la carpeta (`.env` está excluido; no lo subas).
-3. Settings > Secrets and variables > Actions: añade REED_API_KEY.
-4. Settings > Pages > Source: GitHub Actions.
+On Windows you can double-click `1_Actualizar.bat` (update) and `2_Abrir_web.bat` (open).
 
-Con cuenta gratuita, GitHub Pages requiere un repositorio público: el código, tus
-criterios, las ofertas y la web serán visibles. Si no quieres eso, úsalo en local.
-Guardadas/Solicitadas/Descartadas se almacenan solo en cada navegador.
-
-## Ajustes
-- Consultas, ciudades, pesos y penalizaciones: `profile.yaml`.
-- Los límites de uso de cada API pueden cambiar: revisa tu cuenta. Con la configuración
-  inicial son unas 70 llamadas por fuente y ejecución (consultas x ciudades).
-- Antes de publicar la web, revisa las condiciones de Adzuna
-  (https://developer.adzuna.com/docs/terms_of_service; piden atribución por anuncio,
-  con un tamaño mínimo) y las de Reed.
-
-## Limitaciones de la v0.1
-- No probada contra las fuentes reales; los tests usan datos de ejemplo.
-- Las APIs pueden devolver descripciones recortadas, lo que baja la puntuación
-  de algunas ofertas. Revisa también las de afinidad media.
-- La puntuación es por palabras clave: no entiende requisitos ni negaciones.
-- Solo Adzuna y Reed buscan por ciudad; los feeds cubren pocas universidades.
+## Limitations
+- One main source and a capped number of searches, so this is not a complete view of the market.
+- Keyword scoring does not understand requirements or negation.
+- Always check the original advert.
