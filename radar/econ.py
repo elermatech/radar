@@ -9,7 +9,7 @@ IGNORE = re.compile(r"(london|norwegian|stockholm) school of economics( and poli
 # Never shown: school teaching, tutoring, and other meanings of "economics"
 NOT_WANTED = re.compile(r"\bteachers?\b|\btutors?\b|\ba[\s-]?level\b|\bsixth form\b|\bcover supervisor\b|^\W*(\w+\s*/\s*)?economics graduates?\W*$|\bcloud economics\b|\bfinops\b|\brecruitment consultant\b", re.I)
 # 1) The job title itself is about economics
-TITLE = re.compile(r"\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs)|macro (research|strateg\w*|analyst))\b", re.I)
+TITLE = re.compile(r"\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs|studies|history)|macro (research|strateg\w*|analyst))\b", re.I)
 # 2) Or it is a research or analysis role...
 ROLE = re.compile(r"\b(research (assistant|associate|fellow|analyst|officer|intern)|researcher|pre-?doc\w*|post-?doc\w*|doctoral|phd|analyst|forecast\w*|modell?er|quantitative)\b", re.I)
 #    ...whose advert clearly works on economics ("a degree in economics or similar" is not enough)
