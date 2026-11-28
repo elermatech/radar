@@ -63,7 +63,7 @@ function deadlineRow(j) {
 /* Runs on a job website when you click the bookmark. It reads only the page you are viewing:
    the job cards of a list, or the details of one job. It makes no requests of its own. */
 function sendToRadar(site) {
-  const JOB = /\/job\/[^\/?#]+|\/jobs\/\d+\/?($|[?#])|\/(positions?|vacancy|vacancies)\/[^\/?#]*\d|\/jobs\/preview\/\d+|\/phds\/(project|program)\/|\/20\d\d\/\d\d\/\d\d\/[^\/?#]+|#ad-\d+$/i;
+  const JOB = /\/job\/[^\/?#]+|\/jobs\/\d+\/?($|[?#])|\/(positions?|vacancy|vacancies)\/[^\/?#]*\d|\/jobs\/preview\/\d+|\/phds\/(project|program)\/|\/ad\/[^?#]+\/\d+\/?($|[?#])|\/20\d\d\/\d\d\/\d\d\/[^\/?#]+|#ad-\d+$/i;
   const clean = s => String(s || '').replace(/[ \t]+/g, ' ').trim();
   const rows = (text, max) => String(text || '').split('\n').map(r => clean(r).slice(0, 250)).filter(Boolean).slice(0, max);
   const send = data => {
@@ -166,6 +166,8 @@ function importFromSite(payload) {
     (r.expired ? ' ' + r.expired + ' with a passed deadline skipped.' : '') +
     (r.single && !r.jobs[0].deadline ? ' No deadline was found on that page.' : '') +
     (r.unknown ? ' This website has no dedicated reader yet: please check the details.' : '') +
+    (r.jobs.some(j => !j.econ) ? ' ' + r.jobs.filter(j => !j.econ).length +
+      ' of them do not mention economics: they are hidden while "Economics only" is ticked.' : '') +
     (count.saved ? '' : ' This browser could not save them: they will disappear when you close the page.');
 }
 
@@ -180,6 +182,7 @@ function addImported(found, single) {
   found.forEach(j => {
     const old = known.get(j.uid);
     if (!old) { fresh.push(j); return; }
+    if (j.econ !== undefined) old.econ = old.econ || j.econ;
     ['title', 'employer', 'location', 'salary_text', 'note', 'posted'].forEach(k => { if (j[k] && !old[k]) old[k] = j[k]; });
     if (j.deadline && (single || !old.deadline)) {
       old.deadline = j.deadline;
@@ -192,6 +195,10 @@ function addImported(found, single) {
   refresh();
   return { added: fresh.length, known: found.length - fresh.length, saved };
 }
+
+/* ---------- "Economics only" ---------- */
+const isEconJob = j => typeof j.econ === 'boolean' ? j.econ    // jobs saved before this filter: judge by what is left
+  : RadarSites.isEcon([j.title, j.employer, ...(j.reasons || []).map(r => r[0])].join(' . '));
 
 /* ---------- area buttons: pick as many as you like ---------- */
 let chosenAreas = new Set();
