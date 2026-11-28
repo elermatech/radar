@@ -3,27 +3,38 @@ on:
   schedule: [{cron: "17 6 * * *"}]
   workflow_dispatch:
   push: {branches: [main], paths-ignore: ["data/**", "site/offers.json"]}
-permissions: {contents: write, pages: write, id-token: write}
+permissions: {contents: write}
 concurrency: {group: radar, cancel-in-progress: false}
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: {name: github-pages}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests
-      - run: python run.py update
+      # A code push only republishes the saved jobs, so it uses no Adzuna calls
+      - if: github.event_name != 'push'
+        run: python run.py update
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
-      - run: |
+      - if: github.event_name != 'push'
+        run: |
           git config user.name radar-bot
           git config user.email radar-bot@users.noreply.github.com
           git add data site/offers.json
           git diff --cached --quiet || (git commit -m "Update jobs" && git push)
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.deployment.outputs.page_url }}"}
+    steps:
+      # GitHub can take a moment to list the uploaded site
+      - run: sleep 20
+      - id: deployment
+        uses: actions/deploy-pages@v4
