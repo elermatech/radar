@@ -73,8 +73,8 @@ scoring:
   full_score: 80
   min_score: 20
 
-# Adzuna API (free key). Each query/area pair is one call. "" means the whole UK
-# (only jobs located in England are kept). Check the limits shown in your Adzuna account.
+# Adzuna API (free key). Each query/area pair is one call. "" means the whole UK.
+# Check the limits shown in your Adzuna account.
 adzuna:
   areas: [London, ""]
   max_calls_per_run: 20
