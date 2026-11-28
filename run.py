@@ -5,6 +5,7 @@ import datetime as dt, functools, http.server, json, os, pathlib, re, sys
 import yaml
 from radar import sources, sponsors
 from radar.score import score
+from radar.deadline import from_text
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "site" / "offers.json"
@@ -26,6 +27,9 @@ def process(jobs, cfg, seen, today):
         if j.uid in ids or not j.url.startswith(("https://", "http://")):
             continue
         ids.add(j.uid)
+        if not j.deadline:
+            j.deadline = from_text(f"{j.title}. {j.description}", j.posted, today)
+            j.deadline_from_text = j.deadline is not None
         if (j.deadline and j.deadline < today.isoformat()) or (j.posted and j.posted < limit):
             continue
         j.score, j.reasons = score(j, cfg)
