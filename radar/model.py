@@ -19,6 +19,7 @@ class Job:
     reasons: list = field(default_factory=list)
     sponsor: bool | None = None
     first_seen: str | None = None
+    deadline_from_text: bool = False
 
     def to_dict(self):
         d = asdict(self)
