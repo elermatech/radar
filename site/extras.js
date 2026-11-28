@@ -160,14 +160,18 @@ function importFromSite(payload) {
       : 'No jobs could be read from that page.';
     return;
   }
-  const count = addImported(r.jobs, r.single);
+  const wanted = r.jobs.filter(j => j.econ), skipped = r.jobs.length - wanted.length;
+  if (!wanted.length) {
+    $('result').textContent = r.site + ': nothing added. None of the ' + skipped + ' job(s) read on this page is clearly about economics.';
+    return;
+  }
+  const count = addImported(wanted, r.single);
   $('result').textContent = r.site + ': ' + count.added + ' new job(s), ' + count.known + ' already there' +
     (r.single && count.known ? ' (details updated)' : '') + '.' +
     (r.expired ? ' ' + r.expired + ' with a passed deadline skipped.' : '') +
     (r.single && !r.jobs[0].deadline ? ' No deadline was found on that page.' : '') +
     (r.unknown ? ' This website has no dedicated reader yet: please check the details.' : '') +
-    (r.jobs.some(j => !j.econ) ? ' ' + r.jobs.filter(j => !j.econ).length +
-      ' of them do not mention economics: they are hidden while "Economics only" is ticked.' : '') +
+    (skipped ? ' ' + skipped + ' left out: not clearly about economics.' : '') +
     (count.saved ? '' : ' This browser could not save them: they will disappear when you close the page.');
 }
 
@@ -182,7 +186,7 @@ function addImported(found, single) {
   found.forEach(j => {
     const old = known.get(j.uid);
     if (!old) { fresh.push(j); return; }
-    if (j.econ !== undefined) old.econ = old.econ || j.econ;
+    if (j.rules) { old.econ = (old.rules === j.rules && old.econ) || j.econ; old.rules = j.rules; }
     ['title', 'employer', 'location', 'salary_text', 'note', 'posted'].forEach(k => { if (j[k] && !old[k]) old[k] = j[k]; });
     if (j.deadline && (single || !old.deadline)) {
       old.deadline = j.deadline;
@@ -196,9 +200,74 @@ function addImported(found, single) {
   return { added: fresh.length, known: found.length - fresh.length, saved };
 }
 
-/* ---------- "Economics only" ---------- */
-const isEconJob = j => typeof j.econ === 'boolean' ? j.econ    // jobs saved before this filter: judge by what is left
-  : RadarSites.isEcon([j.title, j.employer, ...(j.reasons || []).map(r => r[0])].join(' . '));
+/* ---------- only economics jobs are shown ---------- */
+const isEconJob = j => j.rules === 2 ? !!j.econ    // jobs saved under older rules: judge by what is left
+  : RadarSites.isEcon(j.title, j.employer, (j.reasons || []).map(r => r[0]).join(' . '));
+
+/* ---------- source buttons: every website is listed, also when it has no jobs ---------- */
+const SOURCES = [
+  ['Adzuna', ''],
+  ['The Economic Misfit', 'https://theeconomicmisfit.com/econjobboard/'],
+  ['jobs.ac.uk', 'https://www.jobs.ac.uk/search/?keywords=economics&location=London'],
+  ['INOMICS', 'https://inomics.com/top/jobs'],
+  ['EconJobMarket', 'https://econjobmarket.org/positions'],
+  ['EURAXESS', 'https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=keywords%3Aeconomics'],
+  ['FindAPhD', 'https://www.findaphd.com/phds/?Keywords=economics'],
+  ['Bank of England', 'https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?keyword=economics'],
+  ['Academic Positions', 'https://academicpositions.com/jobs/field/economics']
+];
+const AUTOMATIC = ['Adzuna', 'The Economic Misfit'];
+let chosenSource = '';
+
+function drawSources(list) {
+  const names = [...new Set([...SOURCES.map(s => s[0]), ...list.map(j => j.source)])];
+  const button = (value, label) => {
+    const b = el('button', label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', chosenSource === value);
+    b.onclick = () => { chosenSource = value; render(); };
+    return b;
+  };
+  $('sources').replaceChildren(button('', 'All sources (' + list.length + ')'),
+    ...names.map(n => button(n, n + ' (' + list.filter(j => j.source === n).length + ')')));
+}
+
+/* What to say when the list is empty, so that an empty source is never a mystery. */
+function emptyNote(inView) {
+  const box = el('div', '', 'empty'), name = chosenSource;
+  const say = text => box.append(el('p', text));
+  const own = inView.filter(j => !name || j.source === name).length;
+  if (own) {
+    say(own + ' job(s)' + (name ? ' from ' + name : '') + ' are hidden by your search, area or other filters.');
+    const reset = el('button', 'Clear filters');
+    reset.type = 'button';
+    reset.onclick = clearFilters;
+    box.append(reset);
+  } else if ($('view').value !== 'open') {
+    say('Nothing here yet.');
+  } else if (AUTOMATIC.includes(name)) {
+    say(name + ' is loaded automatically once a day. It has no recent economics job to show right now.');
+  } else if (name) {
+    say('No ' + name + ' jobs yet. This website is not loaded automatically: you add its jobs yourself, and only you see them.');
+    const url = (SOURCES.find(s => s[0] === name) || [])[1];
+    if (url) {
+      const link = el('a', 'Open ' + name);
+      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      box.append(link, el('p', 'Then click "Send to Radar" in your bookmarks bar (see "Import jobs from other websites" above). Only economics jobs are added.'));
+    }
+    if (name === 'jobs.ac.uk') say('Its lists do not show the department, so many economics posts are left out. Open a post and click the bookmark on its own page: a job you pick that way is always added.');
+  } else {
+    say('No jobs to show.');
+  }
+  return box;
+}
+
+function clearFilters() {
+  $('q').value = ''; $('min').value = '0'; $('fresh').checked = false; $('sponsor').checked = false;
+  chosenAreas.clear();
+  try { localStorage.setItem('radar-areas', '[]'); } catch (e) {}
+  render();
+}
 
 /* ---------- area buttons: pick as many as you like ---------- */
 let chosenAreas = new Set();
