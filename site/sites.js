@@ -102,27 +102,31 @@
     { host: /(^|\.)econjobmarket\.org$/, name: 'EconJobMarket', id: /(?:^\/positions\/|#ad-)(\d+)$/, prefix: 'ejm:',
       url: id => 'https://econjobmarket.org/positions/' + id,
       read: card => {
-        const columns = (card.m || []).filter(x => /\bcol-md-\d/.test(x[0]));
+        const columns = (card.m || []).filter(x => /\bcol-md-[2-6]\b/.test(x[0]));
         const place = card.l.find(r => /^[^:]{2,90}\.$/.test(r) && !/start|duration|position/i.test(r)) || '';
         const target = parseDate(mark(card, /\bpositive\b/));
         return {
-          title: card.a || card.h, employer: columns[1] ? lines(columns[1][1]).join(', ') : '',
+          title: card.a || card.h, employer: columns[1] ? lines(columns[1][1]).reverse().join(', ') : '',
           location: place.replace(/\.$/, ''), posted: parseDate(mark(card, /\bbg-info\b/)),
           deadline: parseDate(mark(card, /\bnegative\b/)), note: target ? 'target date ' + target : ''
         };
       } },
-    { host: /(^|\.)inomics\.com$/, name: 'INOMICS', id: /^\/job\/([^\/?#]+-\d+)\/?$/, prefix: 'inomics:',
+    { host: /(^|\.)inomics\.com$/, name: 'INOMICS', id: /^\/job\/[^\/?#]*-(\d+)\/?$/, prefix: 'inomics:',
       read: card => {
-        const i = card.l.findIndex(r => /^At \S/.test(r)), at = i < 0 ? '' : card.l[i];
+        const i = card.l.findIndex(r => /^(At|in) \S/.test(r)), at = i < 0 ? '' : card.l[i];
+        const shown = lines(mark(card, /\blocation\b/))[0] || '';
+        if (!at && !shown) return { title: '' };   // side-column links, not job cards
         const p = /^At (.+) in (.+)$/.exec(at);
+        const place = shown || (p ? p[2] : /^in /.test(at) ? at.slice(3) : '');
         const remote = card.l.some(r => /\(remote\)/i.test(r) && r !== card.h);
         return {
           title: card.h || card.l[i - 1] || card.a,
-          employer: p ? p[1] : at.replace(/^At /, ''),
-          location: [p ? p[2] : '', remote ? 'Remote' : ''].filter(Boolean).join(' · ')
+          employer: p ? p[1] : /^At /.test(at) ? at.slice(3) : '',
+          location: [place, remote && !/remote/i.test(place) ? 'Remote' : ''].filter(Boolean).join(' · ')
         };
       } },
-    { host: /(^|\.)theeconomicmisfit\.com$/, name: 'The Economic Misfit', id: /^\/(job\/[^\/?#]+|20\d\d\/\d\d\/\d\d\/[^\/?#]+)/, prefix: 'misfit:',
+    { host: /(^|\.)theeconomicmisfit\.com$/, name: 'The Economic Misfit', expiryOnly: true,   // its "valid through" is when the listing expires
+      id: /^\/(job\/[^\/?#]+|20\d\d\/\d\d\/\d\d\/[^\/?#]+)/, prefix: 'misfit:',
       read: card => ({
         title: card.h || card.a, employer: lines(mark(card, /\bcompany\b/))[0] || '',
         location: mark(card, /\blocation\b/), posted: parseDate(mark(card, /^time$/))
@@ -184,7 +188,7 @@
   /* One job page: its structured data when the site provides it, otherwise the lines that mention a deadline. */
   function onePage(page, site) {
     const ld = page.ld || {}, us = site.name === 'Bank of England';
-    let deadline = parseDate(ld.closes), fromText = false;
+    let deadline = site.expiryOnly ? null : parseDate(ld.closes), fromText = false;
     const facts = page.f || [];
     for (let i = 0; !deadline && i < facts.length; i++) {
       const at = String(facts[i]).search(DEADLINE_WORDS);
@@ -192,8 +196,8 @@
       deadline = parseDate(facts[i].slice(at), us) || parseDate(facts[i + 1], us);
       fromText = !!deadline;
     }
-    const places = (ld.places || []).map(p => [p.city, countryName(p.country || '') || p.region]
-      .filter(Boolean).join(', ')).filter(Boolean);
+    const places = (ld.places || []).map(p => [...new Set([p.city || p.region, countryName(p.country || '') || p.region]
+      .filter(Boolean).join(', ').split(/\s*,\s*/))].join(', ')).filter(Boolean);
     return {
       title: ld.title || page.t, employer: ld.employer || (us ? site.name : ''),
       location: [...new Set(places)].join(' · '), posted: parseDate(ld.posted), deadline, deadline_from_text: fromText
