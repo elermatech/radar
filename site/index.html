@@ -28,16 +28,17 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <h1>Radar</h1><div class="mute" id="meta">Loading…</div><div id="banner"></div>
 <details class="import" id="importer"><summary>Import jobs from other websites (only you see them)</summary>
 <p><b>1.</b> Drag this button to your bookmarks bar (Ctrl+Shift+B shows the bar): <a id="bm" class="bm" href="#">Send to Radar</a><br>
-<span class="mute">If you saved it before this update, delete that bookmark and drag this one.</span></p>
+<span class="mute">If you saved it before Academic Positions was added, delete that bookmark and drag this one.</span></p>
 <p><b>2.</b> Open a website, search as usual, and click the bookmark:</p>
 <ul class="sites">
-<li><a href="https://www.jobs.ac.uk/?location=London" target="_blank" rel="noopener noreferrer">jobs.ac.uk</a></li>
+<li><a href="https://www.jobs.ac.uk/search/?keywords=economics&amp;location=London" target="_blank" rel="noopener noreferrer">jobs.ac.uk</a> (<a href="https://www.jobs.ac.uk/search/?keywords=economics+research+assistant" target="_blank" rel="noopener noreferrer">research assistant</a>)</li>
+<li><a href="https://academicpositions.com/jobs/field/economics" target="_blank" rel="noopener noreferrer">Academic Positions</a> (<a href="https://academicpositions.com/jobs/position/research-assistant/field/economics" target="_blank" rel="noopener noreferrer">research assistant</a>)</li>
 <li><a href="https://inomics.com/top/jobs" target="_blank" rel="noopener noreferrer">INOMICS</a></li>
 <li><a href="https://econjobmarket.org/positions" target="_blank" rel="noopener noreferrer">EconJobMarket</a> (<a href="https://econjobmarket.org/market" target="_blank" rel="noopener noreferrer">RA and pre-docs</a>)</li>
-<li><a href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" rel="noopener noreferrer">EURAXESS</a></li>
+<li><a href="https://euraxess.ec.europa.eu/jobs/search?f%5B0%5D=keywords%3Aeconomics" target="_blank" rel="noopener noreferrer">EURAXESS</a></li>
 <li><a href="https://theeconomicmisfit.com/econjobboard/" target="_blank" rel="noopener noreferrer">The Economic Misfit</a></li>
-<li><a href="https://www.findaphd.com/phds/?Keywords=econometrics" target="_blank" rel="noopener noreferrer">FindAPhD</a></li>
-<li><a href="https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs" target="_blank" rel="noopener noreferrer">Bank of England careers</a></li>
+<li><a href="https://www.findaphd.com/phds/?Keywords=economics" target="_blank" rel="noopener noreferrer">FindAPhD</a></li>
+<li><a href="https://eoff.fa.em1.ukg.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs?keyword=economics" target="_blank" rel="noopener noreferrer">Bank of England careers</a></li>
 </ul>
 <p><b>On a list</b>, it imports the jobs shown on that page. Repeat on each page you want.<br>
 <b>On the page of one job</b>, it imports that job and looks for its deadline. Use it to complete jobs whose list shows no deadline.</p>
@@ -57,6 +58,7 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <select id="min" aria-label="Minimum match"><option value="0">Any match score</option><option value="40">≥ 40</option><option value="60">≥ 60</option><option value="80">≥ 80</option></select>
 <select id="src" aria-label="Source"><option value="">All sources</option></select>
 <select id="sort" aria-label="Sort"><option value="score">Best match</option><option value="new">Newest</option><option value="deadline">Closing soonest</option></select>
+<label><input type="checkbox" id="econ" checked>Economics only <span id="econhidden" class="mute"></span></label>
 <label><input type="checkbox" id="fresh">New (7 days)</label>
 <label><input type="checkbox" id="sponsor">Employer on the sponsor register</label>
 </div>
@@ -81,6 +83,9 @@ function render(){
   &&(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
   &&(+$('min').value===0||j.score>=+$('min').value)&&(!$('src').value||j.source===$('src').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
+ let off=0;
+ if($('econ').checked&&v==='open'){const n=r.length;r=r.filter(isEconJob);off=n-r.length}
+ $('econhidden').textContent=off?'('+off+' hidden)':'';
  drawAreas(r);
  r=r.filter(inChosenArea);
  const s=$('sort').value;
@@ -126,6 +131,8 @@ $('paste').addEventListener('beforeinput',e=>e.preventDefault());
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();
  importHtml(/\.eml$/i.test(f.name)?JobsAcImport.emailHtml(text):text);e.target.value=''});
 $('clear').onclick=()=>{imported=[];store();$('result').textContent='Imported jobs removed.';refresh()};
+try{$('econ').checked=localStorage.getItem('radar-econ')!=='off'}catch(e){}
+$('econ').addEventListener('change',()=>{try{localStorage.setItem('radar-econ',$('econ').checked?'on':'off')}catch(e){}});
 refresh();
 setUpExtras();
 fetch('offers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
