@@ -11,7 +11,8 @@ class T(unittest.TestCase):
         for title in ["Economist", "Research Assistant in Economics", "Econometrician", "Macroeconomic Analyst",
                       "Analyst, Monetary Analysis", "Research Officer - Economic Policy", "Remote US Macroeconomist",
                       "HEOR Modeller", "Consultant, Economics", "Assistant Professor - Economics Subject Area",
-                      "US Analyst - Firmwide Economic Scenarios", "Associate Economist 2"]:
+                      "US Analyst - Firmwide Economic Scenarios", "Associate Economist 2",
+                      "PhD Studentship in Economic Studies"]:
             self.assertTrue(is_econ(title), title)
 
     def test_other_subjects(self):
