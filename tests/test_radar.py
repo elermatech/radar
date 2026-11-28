@@ -43,11 +43,11 @@ class T(unittest.TestCase):
         self.assertEqual(out[0].posted, "2026-11-24")
         self.assertEqual(out[0].to_dict()["description"], "")
 
-    def test_adzuna_england_only_and_no_estimates(self):
+    def test_adzuna_whole_uk_and_no_estimates(self):
         row = lambda i, area: {"id": i, "title": "Economist", "location": {"area": area},
                                "salary_min": 40000, "salary_is_predicted": "1"}
         out = sources.parse_adzuna({"results": [row(1, ["UK", "London"]), row(2, ["UK", "Scotland"]), row(3, ["UK"])]})
-        self.assertEqual([j.uid for j in out], ["adzuna:1"])
+        self.assertEqual([j.nation for j in out], ["London", "Scotland", None])
         self.assertIsNone(out[0].to_dict()["salary_min"])
 
     def test_adzuna_call_cap(self):
