@@ -18,12 +18,10 @@ def _uk_date(s):
     except (TypeError, ValueError):
         return None
 
-def _adzuna_in_england(x):
+def _adzuna_nation(x):
     """location.area looks like ["UK", "London", ...] or ["UK", "Scotland", ...]."""
-    area = (x.get("location") or {}).get("area")
-    if area is None:
-        return True
-    return len(area) > 1 and area[1] not in ("Scotland", "Wales", "Northern Ireland")
+    area = (x.get("location") or {}).get("area") or []
+    return area[1] if len(area) > 1 else None
 
 def parse_adzuna(data):
     return [Job("Adzuna", f"adzuna:{x['id']}", clean(x.get("title")),
@@ -32,8 +30,8 @@ def parse_adzuna(data):
                 x.get("redirect_url", ""), clean(x.get("description")),
                 x.get("salary_min"), x.get("salary_max"),
                 str(x.get("salary_is_predicted")) == "1",
-                (x.get("created") or "")[:10] or None)
-            for x in data.get("results", []) if _adzuna_in_england(x)]
+                (x.get("created") or "")[:10] or None, nation=_adzuna_nation(x))
+            for x in data.get("results", [])]
 
 def adzuna(cfg):
     app_id, key = (os.getenv(n, "").strip() for n in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY"))
