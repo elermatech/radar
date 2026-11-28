@@ -116,9 +116,12 @@ def parse_rss(feed, content):
             posted = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
         except (TypeError, ValueError):
             pass
+        extra = {c.tag.split("}")[-1]: (c.text or "").strip()     # job boards add company and location
+                 for c in it if c.tag.startswith("{")}
         out.append(Job(feed["name"], f"rss:{it.findtext('guid') or link}",
-            clean(it.findtext("title")), feed["name"].split(" (")[0],
-            feed.get("location", ""), link, clean(it.findtext("description")), posted=posted))
+            clean(it.findtext("title")), clean(extra.get("company")) or feed["name"].split(" (")[0],
+            clean(extra.get("location")) or feed.get("location", ""), link,
+            clean(extra.get("encoded") or it.findtext("description")), posted=posted))
     return out
 
 def rss(cfg):
