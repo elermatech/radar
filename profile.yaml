@@ -1,0 +1,82 @@
+# Edita este fichero para cambiar qué se busca y cómo se puntúa.
+# No pongas datos personales: si el repositorio es público, se verá.
+search:
+  queries:
+    - economist
+    - econometrician
+    - monetary policy
+    - macroeconomic research
+    - research analyst economics
+    - quantitative economist
+    - macro strategist
+    - economic modelling
+    - policy analyst economics
+    - economic consultant
+  locations: [London, Cambridge, Oxford, Birmingham, Manchester, Leeds, Bristol]
+  radius_miles: 15
+  max_age_days: 45
+
+scoring:
+  # Cada término cuenta una vez. En el título vale el doble.
+  keywords:
+    monetary policy: 18
+    central bank: 12
+    time series: 16
+    econometric: 16     # incluye econometrician y econometrics
+    forecasting: 10
+    macroeconom: 14
+    macro research: 12
+    economist: 14
+    economic research: 12
+    research analyst: 6
+    research assistant: 6
+    inflation: 8
+    interest rate: 5
+    fiscal: 6
+    python: 4
+    stata: 4
+    public policy: 6
+  # Solo se miran en el título
+  title_penalties:
+    senior: -20
+    lead: -20
+    principal: -35
+    head of: -40
+    director: -40
+    manager: -20
+    professor: -35
+    lecturer: -25
+    intern: -10
+    apprentice: -40
+    sales: -30
+    recruitment consultant: -50
+  # Se miran en título y descripción
+  text_penalties:
+    phd required: -30
+    phd is required: -30
+    must hold a phd: -30
+    must have a phd: -30
+    security clearance: -10
+    sc clearance: -10
+  boosts:
+    graduate: 6
+    junior: 10
+    msc: 6
+    master's: 6
+  london_bonus: 8
+  # Puntos "brutos" que equivalen a 100
+  full_score: 80
+  min_score: 20
+
+# Empleadores que publican en un ATS con API pública (greenhouse, lever o ashby).
+# El "token" es la parte final de la URL de su portal. Compruébalo antes de añadirlo.
+# Ejemplo:  - {ats: greenhouse, token: nombre-en-la-url, name: Nombre visible}
+company_boards: []
+
+# Feeds RSS de vacantes (varias universidades inglesas los ofrecen).
+rss_feeds:
+  - {name: University of Surrey (Economics), url: "https://jobs.surrey.ac.uk/rss/rss.aspx?cat=508", location: Guildford}
+  - {name: University of Nottingham, url: "https://jobs.nottingham.ac.uk/rss/rss.aspx?cat=607", location: Nottingham}
+  - {name: University of Bath (Economics), url: "https://www.bath.ac.uk/jobs/rss/rss.aspx?cat=364", location: Bath}
+
+sponsor_check: true

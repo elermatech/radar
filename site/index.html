@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Radar · Economics jobs, England</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#17211d;--mute:#5d6a64;--line:#dcd9d0;--acc:#0f5c4a;--soft:#e3efe9}
+@media(prefers-color-scheme:dark){:root{--bg:#111614;--card:#19201d;--ink:#e8ece9;--mute:#9aa8a1;--line:#2c3631;--acc:#6fcdb0;--soft:#1f3029}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}h1{margin:0;font:600 30px Georgia,serif}
+.mute{color:var(--mute);font-size:13px}.demo{border:2px dashed #b7791f;padding:10px 12px;border-radius:8px;margin:12px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 10px}
+#q{flex:1 1 220px}label{display:flex;gap:5px;align-items:center;font-size:13px}button{cursor:pointer;font-size:13px}
+button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+article{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.score{height:52px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:18px}
+h2{font-size:17px;margin:0}a{color:var(--acc)}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.tag{font-size:12px;border-radius:99px;padding:1px 8px;background:var(--soft)}.neg{background:transparent;border:1px solid #b45353;color:#b45353}
+details p{margin:6px 0;font-size:13px}.actions{display:flex;gap:6px;margin-top:6px}
+footer{margin-top:24px}.adz{display:inline-block;min-width:116px;min-height:23px;font-weight:600}
+</style></head><body><main>
+<h1>Radar</h1><div class="mute" id="meta">Cargando…</div><div id="banner"></div>
+<div class="filters">
+<input id="q" type="search" placeholder="Buscar puesto, empleador, tema…" aria-label="Buscar">
+<select id="view" aria-label="Vista"><option value="open">Pendientes</option><option value="saved">Guardadas</option><option value="applied">Solicitadas</option><option value="hidden">Descartadas</option></select>
+<select id="loc" aria-label="Zona"><option value="">Toda Inglaterra</option><option value="london">Londres</option><option value="other">Fuera de Londres</option></select>
+<select id="min" aria-label="Afinidad mínima"><option value="0">Cualquier afinidad</option><option value="40">≥ 40</option><option value="60">≥ 60</option><option value="80">≥ 80</option></select>
+<select id="src" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+<select id="sort" aria-label="Orden"><option value="score">Por afinidad</option><option value="new">Más recientes</option><option value="deadline">Cierran antes</option></select>
+<label><input type="checkbox" id="fresh">Nuevas (7 días)</label>
+<label><input type="checkbox" id="sponsor">Empleador en el registro de patrocinio</label>
+</div>
+<div class="mute" id="count"></div><div id="list"></div>
+<footer class="mute"><p id="status"></p>
+<p>Datos de feeds y portales de empleo. Comprueba siempre el anuncio original.</p>
+<p>“En el registro” significa que el nombre coincide con un titular de licencia Skilled Worker; no garantiza que este puesto se patrocine. Sin etiqueta no significa que no patrocine.</p>
+<p>Revisar a mano (no se recogen automáticamente): <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a> · <a href="https://www.bankofengland.co.uk/careers">Bank of England</a> · <a href="https://www.jobs.ac.uk/categories/economics">jobs.ac.uk</a></p></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+let jobs=[],marks={};
+try{marks=JSON.parse(localStorage.getItem('radar-marks'))||{}}catch(e){}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+const days=d=>(Date.now()-new Date(d))/864e5;
+const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function render(){
+ const q=$('q').value.toLowerCase(),v=$('view').value,l=$('loc').value;
+ let r=jobs.filter(j=>(marks[j.uid]||'open')===v
+  &&(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
+  &&(!l||(j.location.toLowerCase().includes('london')===(l==='london')))
+  &&j.score>=+$('min').value&&(!$('src').value||j.source===$('src').value)
+  &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
+ const s=$('sort').value;
+ r.sort((a,b)=>s==='score'?b.score-a.score:s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+ $('count').textContent=r.length+' ofertas';$('list').replaceChildren(...r.map(card));
+}
+function card(j){
+ const a=el('article'),b=el('div'),h=el('h2'),link=el('a',j.title);
+ if(/^https?:\/\//.test(j.url)){link.href=j.url;link.target='_blank';link.rel='noopener noreferrer'}
+ h.append(link);b.append(h,el('div',[j.employer,j.location,j.source].filter(Boolean).join(' · '),'mute'));
+ const info=[];
+ if(!j.salary_estimated&&(j.salary_min||j.salary_max))info.push([...new Set([j.salary_min,j.salary_max].filter(Boolean).map(money))].join('–')+(j.salary_estimated?' (estimado)':''));
+ if(j.posted)info.push('publicada '+j.posted);if(j.deadline)info.push('cierra '+j.deadline);
+ if(info.length)b.append(el('div',info.join(' · '),'mute'));
+ const t=el('div','','tags');if(j.sponsor)t.append(el('span','✓ en registro de patrocinio','tag'));
+ j.reasons.forEach(([k,p])=>t.append(el('span',k+(p>0?' +':' ')+p,'tag'+(p<0?' neg':''))));b.append(t);
+ if(j.description){const d=el('details');d.append(el('summary','Extracto'),el('p',j.description));b.append(d)}
+ if(j.source==='Adzuna'){const z=el('a','Jobs by Adzuna','adz');z.href='https://www.adzuna.co.uk';b.append(z)}
+ const acts=el('div','','actions');
+ [['saved','Guardar'],['applied','Solicitada'],['hidden','Descartar']].forEach(([k,n])=>{const x=el('button',n);x.setAttribute('aria-pressed',marks[j.uid]===k);
+  x.onclick=()=>{marks[j.uid]===k?delete marks[j.uid]:marks[j.uid]=k;try{localStorage.setItem('radar-marks',JSON.stringify(marks))}catch(e){}render()};acts.append(x)});
+ b.append(acts);a.append(el('div',String(j.score),'score'),b);return a;
+}
+fetch('offers.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ jobs=d.jobs;$('meta').textContent='Empleo en economía en Inglaterra · actualizado '+d.updated.replace('T',' ').slice(0,16)+' UTC';
+ if(d.demo)$('banner').append(el('div','DEMO: las ofertas y empresas son ficticias. Ejecuta "python run.py update" para cargar ofertas reales.','demo'));
+ $('status').textContent=Object.entries(d.sources).map(x=>x.join(': ')).join(' · ');
+ [...new Set(jobs.map(j=>j.source))].forEach(s=>$('src').append(new Option(s)));render();
+}).catch(()=>$('meta').textContent='No se pudo cargar offers.json. Abre la web con "python run.py serve", no con doble clic.');
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+</script></body></html>
