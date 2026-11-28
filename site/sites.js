@@ -65,8 +65,18 @@
 
   /* ---------- is it about economics? Same patterns as radar/econ.py ---------- */
   const IGNORE = /(london|norwegian|stockholm) school of economics( and political science)?|university of economics( and business)?|(faculty|school) of economics\s*(and|&)\s*business|(school|faculty|college|department) of business\s*(and|&)\s*economics|home economics/ig;
-  const ECON = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|(health|financial|applied|labou?r) economic\w*|economic (research|analy\w+|policy|model\w*|consult\w+|impact|theory|forecast\w*)|macro (research|strateg\w+))(?![a-z])/i;
-  const isEcon = text => ECON.test(String(text || '').replace(IGNORE, ' '));
+  const NOT_WANTED = /\bteachers?\b|\btutors?\b|\ba[\s-]?level\b|\bsixth form\b|\bcover supervisor\b|^\W*(\w+\s*\/\s*)?economics graduates?\W*$|\bcloud economics\b|\bfinops\b|\brecruitment consultant\b/i;
+  const TITLE = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs)|macro (research|strateg\w*|analyst))\b/i;
+  const ROLE = /\b(research (assistant|associate|fellow|analyst|officer|intern)|researcher|pre-?doc\w*|post-?doc\w*|doctoral|phd|analyst|forecast\w*|modell?er|quantitative)\b/i;
+  const EVIDENCE = /\b(econometric\w*|(macro|micro)[\s-]?econom\w*|monetary (policy|economics|analysis|union|transmission)|central bank\w*|economists?|(department|school|faculty|institute|centre|center) (of|for) economics?|economic (research|analy\w*|consult\w*|policy|model\w*|theory|forecast\w*)|economics (research|team|department|consult\w*|project))\b/i;
+  const FIRM = /\beconomics\b|\beconomic (research|consult\w*)\b/i;
+  function isEcon(title, employer, text) {
+    if (NOT_WANTED.test(title || '')) return false;
+    let parts = [title, employer, text].map(s => String(s || '').replace(IGNORE, ' '));
+    if (/economist/i.test(parts[1])) parts = parts.map(s => s.replace(/economist/ig, ' '));   // the company
+    if (TITLE.test(parts[0])) return true;
+    return ROLE.test(parts[0]) && (EVIDENCE.test(parts[1] + ' . ' + parts[2]) || FIRM.test(parts[1]));
+  }
 
   /* ---------- websites ---------- */
   const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -197,7 +207,7 @@
 
   function finish(job, where, site, today, econ) {
     return {
-      econ,
+      econ, rules: 2,
       source: site.name, uid: where.uid, url: where.url, title: clip(job.title, 200), employer: clip(job.employer, 120),
       location: clip(job.location, 120), salary_text: clip(job.salary_text, 160), note: clip(job.note, 80),
       posted: job.posted || null, deadline: job.deadline || null, deadline_from_text: !!job.deadline_from_text,
@@ -248,7 +258,7 @@
       if (!where || !Array.isArray(card.l)) continue;
       if (site.unknown && card.l.length < 2) continue;
       const job = site.read(card, today);
-      add(job, where, isEcon([job.title, job.employer, card.h, ...card.l].join(' . ')));
+      add(job, where, isEcon(job.title, job.employer, [card.h, ...card.l].join(' . ')));
     }
     return { jobs: [...out.values()], expired, site: site.name, single: !!(payload && payload.job), unknown: !!site.unknown };
   }
