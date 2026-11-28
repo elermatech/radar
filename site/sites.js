@@ -63,6 +63,11 @@
     return found.size ? [...found] : ['unknown'];
   }
 
+  /* ---------- is it about economics? Same patterns as radar/econ.py ---------- */
+  const IGNORE = /london school of economics( and political science)?|business\s*(and|&)\s*economics|home economics/ig;
+  const ECON = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|(health|financial|applied|labou?r) economic\w*|economic (research|analy\w+|policy|model\w*|consult\w+|impact|theory|forecast\w*)|macro (research|strateg\w+))(?![a-z])/i;
+  const isEcon = text => ECON.test(String(text || '').replace(IGNORE, ' '));
+
   /* ---------- websites ---------- */
   const lines = text => String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
   const mark = (card, re) => { const m = (card.m || []).find(x => re.test(x[0])); return m ? m[1] : ''; };
@@ -146,6 +151,25 @@
           location: p ? p[1] || card.l[i - 1] || '' : '', posted: p && parseDate(p[2] || card.l[i + 1], true)
         };
       } }
+    ,
+    { host: /(^|\.)academicpositions\.com$/, name: 'Academic Positions', id: /^\/ad\/[^?#]*\/(\d+)\/?$/, prefix: 'ap:',
+      read: (card, today) => {
+        const i = card.l.indexOf(card.h);
+        const closing = card.l.find(r => /^Closing (on|in)\b/i.test(r)) || '';
+        let deadline = /^Closing on/i.test(closing) ? parseDate(closing) : null, note = '', estimated = false;
+        const soon = /^Closing in:?\s*(\d+)\s*(hour|day)/i.exec(closing);
+        if (soon) {   // only a countdown: take the earlier of the possible dates, and say so
+          const t = new Date(today + 'T12:00:00Z');
+          if (/day/i.test(soon[2])) t.setUTCDate(t.getUTCDate() + Math.max(+soon[1] - 1, 0));
+          deadline = t.toISOString().slice(0, 10);
+          estimated = true;
+        }
+        if (closing && (estimated || !deadline)) note = 'list said "' + closing + '"';
+        return {
+          title: card.h || card.a, employer: i > 1 ? card.l[i - 2] : '',
+          location: lines(mark(card, /location/))[0] || (i > 0 ? card.l[i - 1] : ''), deadline, deadline_from_text: estimated, note
+        };
+      } }
   ];
 
   function siteFor(host) {
@@ -171,8 +195,9 @@
 
   const clip = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
-  function finish(job, where, site, today) {
+  function finish(job, where, site, today, econ) {
     return {
+      econ,
       source: site.name, uid: where.uid, url: where.url, title: clip(job.title, 200), employer: clip(job.employer, 120),
       location: clip(job.location, 120), salary_text: clip(job.salary_text, 160), note: clip(job.note, 80),
       posted: job.posted || null, deadline: job.deadline || null, deadline_from_text: !!job.deadline_from_text,
@@ -209,23 +234,24 @@
     today = today || new Date().toISOString().slice(0, 10);
     const host = String(payload && payload.host || ''), site = siteFor(host), out = new Map();
     let expired = 0;
-    const add = (job, where) => {
+    const add = (job, where, econ) => {
       if (!job.title || NOT_A_JOB.test(job.title.trim())) return;
       if (job.deadline && job.deadline < today) { expired++; return; }
-      if (!out.has(where.uid)) out.set(where.uid, finish(job, where, site, today));
+      if (!out.has(where.uid)) out.set(where.uid, finish(job, where, site, today, econ));
     };
     if (payload && payload.job) {
       const where = address(payload.job.u, host, site);
-      if (where) add(onePage(payload.job, site), where);
+      if (where) add(onePage(payload.job, site), where, true);   // you picked this job yourself: always shown
     }
     for (const card of (payload && Array.isArray(payload.cards) ? payload.cards : []).slice(0, 300)) {
       const where = address(card.u, host, site);
       if (!where || !Array.isArray(card.l)) continue;
       if (site.unknown && card.l.length < 2) continue;
-      add(site.read(card), where);
+      const job = site.read(card, today);
+      add(job, where, isEcon([job.title, job.employer, card.h, ...card.l].join(' . ')));
     }
     return { jobs: [...out.values()], expired, site: site.name, single: !!(payload && payload.job), unknown: !!site.unknown };
   }
 
-  root.RadarSites = { fromBookmark, areasOf, parseDate, AREAS };
+  root.RadarSites = { fromBookmark, areasOf, parseDate, isEcon, AREAS };
 })(window);
