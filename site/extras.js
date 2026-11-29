@@ -7,23 +7,81 @@ const due = j => j.deadline || myDates[j.uid] || null;
 const niceDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB',
   { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-/* A job you imported that Adzuna also lists is shown once: your copy, which has the jobs.ac.uk deadline. */
-function copyKey(j) {
-  const words = (text, noise) => ((text || '').toLowerCase().match(/[a-z0-9]+/g) || [])
-    .filter(w => !noise.includes(w)).join(' ');
-  const employer = words(j.employer, ['the', 'ltd', 'limited', 'plc', 'llp', 'inc', 'uk', 'recruitment']);
-  const where = /london/i.test(j.location) ? 'london' : words((j.location || '').split(',')[0], []);
-  return employer ? [words(j.title, ['a', 'an', 'the', 'at', 'in']), employer, where].join('|') : null;
+/* One advert, one card. The same advert is often on several websites: it is shown once, with the others listed. */
+const KEEP_FIRST = ['jobs.ac.uk', 'EconJobMarket', 'EURAXESS', 'Bank of England', 'INOMICS', 'FindAPhD', 'The Economic Misfit'];
+const rank = j => { const i = KEEP_FIRST.indexOf(j.source); return i < 0 ? KEEP_FIRST.length : i; };   // Adzuna last
+const plain = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const wordsOf = (text, noise) => [...new Set(plain(text).match(/[a-z0-9]+/g) || [])].filter(w => !noise.includes(w));
+const BOARD = /times higher education|academic positions|jrec-in/i;   // names a job board instead of the employer
+
+function sameParts(j) {
+  const title = plain(j.title)
+    .replace(/\b20\d\d(\s*[\/-]\s*\d{2,4})?\b/g, ' ')                     // years
+    .replace(/\(\s*[\d.]+\s*(fte|months?)\s*\)/g, ' ')                   // (1.0 fte), (24 months)
+    .replace(/\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{5,}\b/g, ' ');          // reference codes
+  const employer = String(j.employer || '').split(' · ')[0].replace(/\s+via academictransfer|\s+-\s+member of .*$/ig, '');
+  return {
+    title: wordsOf(title, ['a', 'an', 'the', 'of', 'in', 'at', 'for', 'and', 'position', 'positions', 'grade']),
+    employer: wordsOf(employer, ['the', 'of', 'for', 'and', 'ltd', 'limited', 'plc', 'llp', 'inc', 'uk', 'asbl',
+      'recruitment', 'university', 'stipendier']),
+    board: BOARD.test(j.employer || ''), place: wordsOf(j.location, []), london: /london/i.test(j.location || '')
+  };
 }
 
-function withoutCopies(online, imported) {
-  const mine = new Map(imported.map(j => [copyKey(j), j]));
-  mine.delete(null);
-  return online.filter(j => {
-    const twin = mine.get(copyKey(j));
-    if (twin && marks[j.uid] && !marks[twin.uid]) marks[twin.uid] = marks[j.uid];   // keep Saved / Applied / Dismissed
-    return !twin;
+function sameAdvert(a, b, x, y) {
+  const shared = x.title.filter(w => y.title.includes(w)).length;
+  const equal = shared === x.title.length && shared === y.title.length;
+  if (!x.title.length || !x.employer.length || !y.employer.length) return false;
+  const within = (p, q) => p.every(w => q.includes(w));
+  const sameEmployer = within(x.employer, y.employer) || within(y.employer, x.employer);
+  if (a.source === b.source) {                      // one website: only identical adverts
+    return equal && sameEmployer && x.employer.length === y.employer.length &&
+      plain(a.location) === plain(b.location) && a.deadline === b.deadline;
+  }
+  if (x.board || y.board) return equal && !!a.deadline && a.deadline === b.deadline &&
+    x.place.filter(w => y.place.includes(w)).length >= 2;
+  if (!sameEmployer) return false;
+  if (a.deadline && a.deadline === b.deadline) {
+    const likeness = shared / (x.title.length + y.title.length - shared);
+    return likeness >= 0.75 || (shared >= 3 && shared === Math.min(x.title.length, y.title.length));
+  }
+  if (!equal) return false;
+  if (!a.deadline || !b.deadline) return x.london === y.london;
+  return Math.abs(Date.parse(a.deadline) - Date.parse(b.deadline)) <= 45 * 864e5;
+}
+
+function oneCopyEach(list) {
+  const groups = [];
+  [...list].sort((a, b) => rank(a) - rank(b)).forEach(j => {
+    const parts = sameParts(j);
+    const group = groups.find(g => g.some(m => sameAdvert(m.job, j, m.parts, parts)));
+    if (group) group.push({ job: j, parts });
+    else groups.push([{ job: j, parts }]);
   });
+  const shown = new Map(groups.map(g => {
+    const head = g[0].job, others = g.slice(1).map(m => m.job);
+    if (!others.length) return [head.uid, head];
+    const marked = others.find(o => marks[o.uid]);
+    if (marked && !marks[head.uid]) marks[head.uid] = marks[marked.uid];      // keep Saved / Applied / Dismissed
+    const dates = [head, ...others].map(m => m.deadline).filter(Boolean).sort();
+    return [head.uid, Object.assign({}, head, {
+      deadline: dates[0] || null,                                             // the earliest one, to be safe
+      also: others.map(o => ({ source: o.source, url: o.url, deadline: o.deadline || null }))
+    })];
+  }));
+  return list.filter(j => shown.has(j.uid)).map(j => shown.get(j.uid));
+}
+
+const isFrom = (j, name) => j.source === name || (j.also || []).some(a => a.source === name);
+
+function alsoRow(j) {
+  const row = el('div', 'Same advert also on: ', 'mute');
+  j.also.forEach((a, i) => {
+    const link = el('a', a.source);
+    if (/^https?:\/\//.test(a.url)) { link.href = a.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    row.append(...(i ? [', '] : []), link, a.deadline && a.deadline !== j.deadline ? ' (says ' + niceDate(a.deadline) + ')' : '');
+  });
+  return row;
 }
 
 function deadlineRow(j) {
@@ -248,7 +306,7 @@ function drawMenu(id, label, choices, chosen, pick) {
 
 function drawSources(list) {
   const names = [...new Set([...SOURCES.map(s => s[0]), ...list.map(j => j.source)])];
-  drawMenu('source', 'Sources', [['', 'All', list.length], ...names.map(n => [n, n, list.filter(j => j.source === n).length])],
+  drawMenu('source', 'Sources', [['', 'All', list.length], ...names.map(n => [n, n, list.filter(j => isFrom(j, n)).length])],
     chosenSource, value => { chosenSource = value; });
 }
 
@@ -268,7 +326,7 @@ const NOT_LOADED = {
 function emptyNote(inView) {
   const box = el('div', '', 'empty'), name = chosenSource;
   const say = text => box.append(el('p', text));
-  const own = inView.filter(j => !name || j.source === name).length;
+  const own = inView.filter(j => !name || isFrom(j, name)).length;
   if (own) {
     say(own + ' job(s)' + (name ? ' from ' + name : '') + ' are hidden by your search, area or other filters.');
     const reset = el('button', 'Clear filters');
