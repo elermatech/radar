@@ -1,8 +1,9 @@
 {
- "updated": "2026-11-28T16:24+00:00",
+ "updated": "2026-11-29T07:30+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (464)"
+  "Adzuna": "ok (463)",
+  "RSS": "ok (8)"
  },
  "jobs": [
   {
@@ -45,7 +46,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -91,7 +93,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -133,7 +136,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -141,7 +145,7 @@
    "title": "Junior Economist, Economics & Statistics Section",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=HFqcjcbr8RG6c4ORNVAAGA&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
    "description": "",
    "salary_min": 33600,
    "salary_max": 36000,
@@ -171,45 +175,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978568768",
-   "title": "Economists - Economic Analysis for AI Training",
-   "employer": "Weekday",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978568768?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 75,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "economic analysis",
-     16
-    ],
-    [
-     "forecasting",
-     10
-    ],
-    [
-     "public policy",
-     6
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -243,7 +210,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -277,7 +245,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -311,7 +280,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -345,7 +315,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -353,7 +324,7 @@
    "title": "Economist",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=7obS-kfr8RGfX-H5peBCAQ&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=LEmjkcbr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
    "description": "",
    "salary_min": 42000,
    "salary_max": 48000,
@@ -379,7 +350,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -413,7 +385,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -447,7 +420,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -481,41 +455,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5959745750",
-   "title": "Economics Teacher | Excellent Secondary School in Newham",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5959745750?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-10",
-   "deadline": null,
-   "score": 52,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "macroeconom",
-     14
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -523,7 +464,7 @@
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=7obS-kfr8RGfX-H5peBCAQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=LEmjkcbr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -549,7 +490,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -557,7 +499,7 @@
    "title": "Econometrician- MMM",
    "employer": "Randstad Technologies",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5977267673?se=VjIr_Ufr8RGgp9ofPpeEiA&utm_medium=api&utm_source=2096b4bb&v=520A39B53473E6F679E7DE5F70FFFD30C06ACD74",
+   "url": "https://www.adzuna.co.uk/jobs/details/5977267673?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": 95992,
    "salary_max": 109928,
@@ -579,7 +521,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -613,7 +556,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -621,7 +565,7 @@
    "title": "US Analyst – Firmwide Economic Scenarios",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=HFqcjcbr8RG6c4ORNVAAGA&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -651,7 +595,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -681,37 +626,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956030717",
-   "title": "Economist",
-   "employer": "VANRATH",
-   "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/details/5956030717?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 55000,
-   "salary_max": 55000,
-   "salary_estimated": false,
-   "posted": "2026-11-06",
-   "deadline": null,
-   "score": 45,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "economic analysis",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Northern Ireland",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -741,7 +657,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "Northern Ireland",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -771,7 +688,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "East Midlands",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -801,139 +719,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "North West England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973285110",
-   "title": "A-level Economics Teacher - Hammersmith",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973285110?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-20",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ],
-    [
-     "fiscal",
-     6
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5931887743",
-   "title": "Economics Teacher",
-   "employer": "Ribbons & Reeves",
-   "location": "Westminster, South West London",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5931887743?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=91575A0D1C3E5E96FD317FC5775C98C53F162BE0",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-17",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5929079902",
-   "title": "Economics Teacher",
-   "employer": "Ribbons and Reeves Limited",
-   "location": "South West London, London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5929079902?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 46800,
-   "salary_max": 65000,
-   "salary_estimated": false,
-   "posted": "2026-10-15",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956246444",
-   "title": "Economics Teacher – Ambitious Secondary School & Sixth Form in Walsall",
-   "employer": "Marchant Recruitment",
-   "location": "Walsall, West Midlands",
-   "url": "https://www.adzuna.co.uk/jobs/details/5956246444?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-07",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "macroeconom",
-     14
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "West Midlands",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -975,37 +762,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5968619382",
-   "title": "Teacher of Economics – Secondary Academy in Bath (Immediate / ASAP Start)",
-   "employer": "Marchant Recruitment",
-   "location": "Woolverton, Bath",
-   "url": "https://www.adzuna.co.uk/jobs/details/5968619382?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-17",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "macroeconom",
-     14
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South West England",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1039,7 +797,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1073,37 +832,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973986584",
-   "title": "A-Level Economics Teacher",
-   "employer": "Ribbons and Reeves Limited",
-   "location": "Barnes, South West London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973986584?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 59800,
-   "salary_max": 78000,
-   "salary_estimated": false,
-   "posted": "2026-11-21",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1129,153 +859,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "Scotland",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5963583239",
-   "title": "Associate Economist 2",
-   "employer": "Hackajob Ltd",
-   "location": "Edinburgh, Scotland",
-   "url": "https://www.adzuna.co.uk/jobs/details/5963583239?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-12",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economist",
-     28
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Scotland",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981033405",
-   "title": "Business and Economics Teacher",
-   "employer": "TimePlan Education",
-   "location": "Farringdon, Central London",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5981033405?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=98C7C82769C00CDA4D65A986C54A31DEA6F0B219",
-   "description": "",
-   "salary_min": 39000,
-   "salary_max": 78000,
-   "salary_estimated": false,
-   "posted": "2026-11-27",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5968771079",
-   "title": "Business and Economics Teacher",
-   "employer": "Tradewind Recruitment",
-   "location": "Brent Cross, North West London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5968771079?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-17",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5947727545",
-   "title": "Business and Economics Teacher - Private School",
-   "employer": "Marchant Recruitment",
-   "location": "Hounslow, London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5947727545?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-31",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5936296919",
-   "title": "Business and Economics Teacher - Richmond",
-   "employer": "Marchant Recruitment",
-   "location": "Richmond, West London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5936296919?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-21",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1305,7 +890,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1335,7 +921,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1365,7 +952,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1395,577 +983,35 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5978821600",
-   "title": "Economics Teacher",
-   "employer": "Supply Desk",
-   "location": "Hayes, London",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5978821600?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=9A8A379F15E8073D57F39E67699C48B837C95D1E",
+   "uid": "adzuna:5974899904",
+   "title": "Economist Insights Analyst",
+   "employer": "Ecitb",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5974899904?utm_medium=api&utm_source=2096b4bb",
    "description": "",
-   "salary_min": 32916,
-   "salary_max": 51048,
+   "salary_min": 32000,
+   "salary_max": 32000,
    "salary_estimated": false,
-   "posted": "2026-11-25",
-   "deadline": "2026-12-10",
+   "posted": "2026-11-22",
+   "deadline": "2026-12-04",
    "score": 35,
    "reasons": [
     [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
+     "economist",
+     28
     ]
    ],
    "sponsor": null,
-   "first_seen": "2026-11-28",
+   "first_seen": "2026-11-29",
    "deadline_from_text": true,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956433163",
-   "title": "Economics Teacher",
-   "employer": "Tradewind Recruitment",
-   "location": "Southwark, South East London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5956433163?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 39000,
-   "salary_max": 44200,
-   "salary_estimated": false,
-   "posted": "2026-11-07",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5936755378",
-   "title": "Economics Teacher",
-   "employer": "Your Teaching Ltd",
-   "location": "Bromley, South East London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5936755378?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-21",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981198773",
-   "title": "Economics Teacher - Ealing (TLR Opportunity)",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5981198773?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-28",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5972314438",
-   "title": "Economics Teacher - Inner London Pay in Westminster",
-   "employer": "Marchant Recruitment",
-   "location": "Clapham Junction, South West London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5972314438?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-20",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5977735408",
-   "title": "Economics Teacher - Private School - West London",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5977735408?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5959745854",
-   "title": "Economics Teacher - Private School in Kensington",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5959745854?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-10",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5979979942",
-   "title": "Economics Teacher | High-Achieving School in Redbridge",
-   "employer": "Marchant Recruitment",
-   "location": "Aldersbrook, East London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5979979942?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-26",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956246555",
-   "title": "Economics Teacher | High-Performing School in Newham",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5956246555?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-07",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5944824273",
-   "title": "Economics Teacher | High-Performing Secondary School in Tower Hamlets",
-   "employer": "Marchant Recruitment",
-   "location": "East London, London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5944824273?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-28",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5964968519",
-   "title": "Economics Teacher | Islington | M1–UPS3",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5964968519?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-13",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5954609146",
-   "title": "Economics Teacher | Outstanding Secondaru School in Newham",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5954609146?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-05",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5976870269",
-   "title": "Economics Teacher | Secondary School in Hackney",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5976870269?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-24",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5962018192",
-   "title": "Economics Teacher | Secondary School in Redbridge",
-   "employer": "Marchant Recruitment",
-   "location": "Aldersbrook, East London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5962018192?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-11",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5960760085",
-   "title": "Economics Teacher | Secondary School in Tower Hamlets",
-   "employer": "Marchant Recruitment",
-   "location": "East London, London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5960760085?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-10",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5947727506",
-   "title": "Economics Teacher | Secondary School in Waltham Forest",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5947727506?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-31",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5971235027",
-   "title": "Economics Teacher | Secondary School | Newham",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5971235027?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-19",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973285602",
-   "title": "Economics Teacher – Outstanding School – Lambeth",
-   "employer": "Marchant Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973285602?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-20",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978830883",
-   "title": "Managing Consultant - Cloud Economics/FinOps",
-   "employer": "Capgemini",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978830883?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "nation": null,
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -1991,37 +1037,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5967950317",
-   "title": "Secondary Economics Teacher",
-   "employer": "Remedy Education",
-   "location": "Farringdon, Central London",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5967950317?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=2ACCDC15A4E1FE01B61BE51766A130C873179F2F",
-   "description": "",
-   "salary_min": 26000,
-   "salary_max": 39000,
-   "salary_estimated": false,
-   "posted": "2026-11-16",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2063,217 +1080,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5963065040",
-   "title": "Sessional Tutor - Economics",
-   "employer": "Kaplan International",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5963065040?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 84260,
-   "salary_max": 84260,
-   "salary_estimated": false,
-   "posted": "2026-11-12",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981198549",
-   "title": "Teacher of Economics – Croydon (January Start)",
-   "employer": "Marchant Recruitment",
-   "location": "Croydon, London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5981198549?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-28",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978873098",
-   "title": "Teacher of Economics – Wandsworth",
-   "employer": "Marchant Recruitment",
-   "location": "Clapham, South West London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978873098?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5976081501",
-   "title": "Data Engineer",
-   "employer": "VIQU IT",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5976081501?se=Atol_0fr8RGfX-H5peBCAQ&utm_medium=api&utm_source=2096b4bb&v=BFA2F08E71DFA867D5F62E4CCBA73841F2269A59",
-   "description": "",
-   "salary_min": 130000,
-   "salary_max": 169000,
-   "salary_estimated": false,
-   "posted": "2026-11-23",
-   "deadline": null,
-   "score": 32,
-   "reasons": [
-    [
-     "monetary policy",
-     18
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956702369",
-   "title": "Economics Graduate",
-   "employer": "Ribbons & Reeves",
-   "location": "West Thurrock, Grays",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5956702369?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=4E1502486EC7E955E6A22E8091CE4CA52507C2AD",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-07",
-   "deadline": null,
-   "score": 32,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5955494432",
-   "title": "Economics Graduate",
-   "employer": "Ribbons and Reeves Limited",
-   "location": "Badgers Dene, Grays",
-   "url": "https://www.adzuna.co.uk/jobs/details/5955494432?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 26000,
-   "salary_max": 28600,
-   "salary_estimated": false,
-   "posted": "2026-11-06",
-   "deadline": null,
-   "score": 32,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5954447640",
-   "title": "Economics Graduate",
-   "employer": "Ribbons and Reeves Limited",
-   "location": "Grays, Essex",
-   "url": "https://www.adzuna.co.uk/jobs/details/5954447640?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 26000,
-   "salary_max": 28600,
-   "salary_estimated": false,
-   "posted": "2026-11-05",
-   "deadline": null,
-   "score": 32,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2307,37 +1115,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981860897",
-   "title": "History / Economics Graduate",
-   "employer": "Ribbons and Reeves Limited",
-   "location": "Elstree, Borehamwood",
-   "url": "https://www.adzuna.co.uk/jobs/details/5981860897?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 25440,
-   "salary_max": 25440,
-   "salary_estimated": false,
-   "posted": "2026-11-28",
-   "deadline": null,
-   "score": 32,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2375,7 +1154,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2417,7 +1197,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2455,115 +1236,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5928709450",
-   "title": "2027 Summer Internship Program – QIS, London",
-   "employer": "Brevan Howard Asset Management",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5928709450?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-15",
-   "deadline": null,
-   "score": 28,
-   "reasons": [
-    [
-     "macroeconom",
-     14
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973498260",
-   "title": "Business and Economics Teacher",
-   "employer": "Teach South",
-   "location": "Sevenoaks, Kent",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973498260?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 31000,
-   "salary_max": 51000,
-   "salary_estimated": false,
-   "posted": "2026-11-21",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973674975",
-   "title": "Business and Economics Teacher",
-   "employer": "Teach South Kent",
-   "location": "Sevenoaks, Kent",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973674975?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 31000,
-   "salary_max": 51000,
-   "salary_estimated": false,
-   "posted": "2026-11-21",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5954353998",
-   "title": "Business and Economics Teacher",
-   "employer": "Long-term Teachers Ltd",
-   "location": "Yate, Bristol",
-   "url": "https://www.adzuna.co.uk/jobs/details/5954353998?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 46800,
-   "salary_max": 65000,
-   "salary_estimated": false,
-   "posted": "2026-11-05",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South West England",
-   "econ": false
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2589,293 +1263,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": null,
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978819277",
-   "title": "Economics Teacher",
-   "employer": "Supply Desk",
-   "location": "Harlington, Hayes",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978819277?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 32916,
-   "salary_max": 51048,
-   "salary_estimated": false,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973250803",
-   "title": "Economics Teacher",
-   "employer": "Protocol Education",
-   "location": "Sheffield, South Yorkshire",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973250803?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-20",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Yorkshire And The Humber",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5953338915",
-   "title": "Economics Teacher",
-   "employer": "Academics",
-   "location": "Sevenoaks, Kent",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953338915?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=C8862B346C7E375F41068BC9620C01ED2BE7F2F0",
-   "description": "",
-   "salary_min": 33800,
-   "salary_max": 52000,
-   "salary_estimated": false,
-   "posted": "2026-11-04",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5953391536",
-   "title": "Economics Teacher",
-   "employer": "Term Time Teachers",
-   "location": "Riverhead, Sevenoaks",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953391536?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=AAC80201F948D324553741E2B905F3C9276655F5",
-   "description": "",
-   "salary_min": 33800,
-   "salary_max": 52000,
-   "salary_estimated": false,
-   "posted": "2026-11-04",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5950942139",
-   "title": "Economics Teacher",
-   "employer": "TLTP Education",
-   "location": "Riverhead, Sevenoaks",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5950942139?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=F4C08422BF632717DB358D20671E09F3BAC14835",
-   "description": "",
-   "salary_min": 46800,
-   "salary_max": 70200,
-   "salary_estimated": false,
-   "posted": "2026-11-02",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5950947755",
-   "title": "Economics Teacher",
-   "employer": "TLTP Education",
-   "location": "Sevenoaks, Kent",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5950947755?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=30B9D8E8A5D3D8291931FB4C2540C46B1C57EEE6",
-   "description": "",
-   "salary_min": 46800,
-   "salary_max": 70200,
-   "salary_estimated": false,
-   "posted": "2026-11-02",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5937982397",
-   "title": "Economics Teacher",
-   "employer": "Your Teaching Ltd",
-   "location": "Shortlands, Bromley",
-   "url": "https://www.adzuna.co.uk/jobs/details/5937982397?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 280,
-   "salary_max": 280,
-   "salary_estimated": false,
-   "posted": "2026-10-22",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978873266",
-   "title": "Economics Teacher Wanted – January Start at a Prestigious and Forward-Thinking St Albans School!",
-   "employer": "Marchant Recruitment",
-   "location": "Oaklands, St. Albans",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978873266?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5979980177",
-   "title": "Economics Teacher – Excellent January Opportunity at a Stevenage School!",
-   "employer": "Marchant Recruitment",
-   "location": "Walkern, Hertfordshire",
-   "url": "https://www.adzuna.co.uk/jobs/details/5979980177?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-26",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981198693",
-   "title": "Economics Teacher – Exciting Opportunity at a Harlow Secondary School",
-   "employer": "Marchant Recruitment",
-   "location": "Church Langley, Harlow",
-   "url": "https://www.adzuna.co.uk/jobs/details/5981198693?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-28",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5968619271",
-   "title": "Economics Teacher – Outstanding Opportunity to Join a Hertford School This January!",
-   "employer": "Marchant Recruitment",
-   "location": "Hertford, Hertfordshire",
-   "url": "https://www.adzuna.co.uk/jobs/details/5968619271?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-17",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Eastern England",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2901,7 +1290,35 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "Yorkshire And The Humber",
-   "econ": true
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5982242468",
+   "title": "Merchant Economics Analyst",
+   "employer": "Bask Health",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5982242468?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-29",
+   "deadline": null,
+   "score": 25,
+   "reasons": [
+    [
+     "economics",
+     20
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-11-29",
+   "deadline_from_text": false,
+   "nation": null,
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -2931,137 +1348,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5980935426",
-   "title": "Teacher - Home Economics",
-   "employer": "Fife Council",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5980935426?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 0,
-   "salary_max": 58,
-   "salary_estimated": false,
-   "posted": "2026-11-27",
-   "deadline": "2026-12-02",
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": true,
-   "nation": null,
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5966720484",
-   "title": "Teacher - Home Economics",
-   "employer": "Education Authority - Northern Ireland",
-   "location": "Doagh, Ballyclare",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5966720484?se=2t32C0jr8RG9S4jfcVf4Cw&utm_medium=api&utm_source=2096b4bb&v=E5985C4DC9049B0AE6B4D54E6891BC73BED485BA",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-15",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Northern Ireland",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5959906160",
-   "title": "Teacher - Home Economics",
-   "employer": "Fife Council",
-   "location": "St. Andrews, Fife",
-   "url": "https://www.adzuna.co.uk/jobs/details/5959906160?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-10",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "Scotland",
-   "econ": false
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5973285696",
-   "title": "Teacher of Business Studies, Economics & Mathematics – Girls' Secondary School in Reading (ASAP Start)",
-   "employer": "Marchant Recruitment",
-   "location": "Englefield, Reading",
-   "url": "https://www.adzuna.co.uk/jobs/details/5973285696?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-20",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5956246435",
-   "title": "Teacher of Economics & Finance – Secondary Academy in Oxford (January Start)",
-   "employer": "Marchant Recruitment",
-   "location": "Wytham, Oxford",
-   "url": "https://www.adzuna.co.uk/jobs/details/5956246435?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-07",
-   "deadline": null,
-   "score": 25,
-   "reasons": [
-    [
-     "economics",
-     20
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "South East England",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3107,37 +1395,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5979038064",
-   "title": "BloombergNEF Energy Storage Modeling Analyst (6 Months Contract)",
-   "employer": "Bloomberg",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5979038064?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-26",
-   "deadline": null,
-   "score": 22,
-   "reasons": [
-    [
-     "economics",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3145,7 +1404,7 @@
    "title": "Economic Analyst",
    "employer": "Executive Talent Solutions",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980858559?se=_iFt9kfr8RGa-evokwWSHw&utm_medium=api&utm_source=2096b4bb&v=5E75D05BABBB73CABBC91FCDE44EC97149D79AC9",
+   "url": "https://www.adzuna.co.uk/jobs/details/5980858559?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": 55000,
    "salary_max": 70000,
@@ -3167,7 +1426,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3197,37 +1457,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "Northern Ireland",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5927150282",
-   "title": "Part-Time HR Assistant (Fixed-Term Contract)",
-   "employer": "The Brattle Group",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5927150282?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-14",
-   "deadline": null,
-   "score": 22,
-   "reasons": [
-    [
-     "economic consult",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3265,37 +1496,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978185886",
-   "title": "Research Software Developer",
-   "employer": "Initiate",
-   "location": "Alderton, Towcester",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978185886?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 22,
-   "reasons": [
-    [
-     "economics",
-     10
-    ],
-    [
-     "health economic",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "East Midlands",
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3329,37 +1531,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "East Midlands",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5978554583",
-   "title": "Business Development Vice President",
-   "employer": "Infomineo",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978554583?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 20,
-   "reasons": [
-    [
-     "economics",
-     10
-    ],
-    [
-     "master's",
-     6
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": null,
-   "econ": true
+   "econ": true,
+   "rules": 2
   },
   {
    "source": "Adzuna",
@@ -3393,67 +1566,8 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5930238805",
-   "title": "Expression of Interest",
-   "employer": "Mandala Partners",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5930238805?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-16",
-   "deadline": null,
-   "score": 20,
-   "reasons": [
-    [
-     "economics",
-     10
-    ],
-    [
-     "public policy",
-     6
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": null,
-   "econ": true
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5981651376",
-   "title": "Internship: Expression of Interest",
-   "employer": "Fideres",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5981651376?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-28",
-   "deadline": null,
-   "score": 20,
-   "reasons": [
-    [
-     "economic analysis",
-     8
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true
+   "econ": true,
+   "rules": 2
   }
  ]
 }
