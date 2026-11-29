@@ -25,7 +25,9 @@ Academic Positions is not imported: its terms do not allow saving its content wi
 
 ## Only economics jobs
 Radar shows a job when its title is about economics, or when it is a research or analysis role whose
-advert clearly works on economics (or whose employer is an economics organisation). School teaching and
+advert clearly works on economics (or whose employer is an economics organisation). Econometrics,
+macroeconomics, monetary, inflation research, BVAR and DSGE titles count. Titles about time series or
+nowcasting count too, unless they are clearly about another science or about software. School teaching and
 tutoring are left out; university posts stay. "A degree in economics or similar" is not enough, and
 names such as "London School of Economics" do not count. The patterns are in `radar/econ.py` and
 `site/sites.js`. The one exception: a job you import from its own page was picked by you, so it is added.
