@@ -260,6 +260,51 @@ function addImported(found, single) {
   return { added: fresh.length, known: found.length - fresh.length, saved };
 }
 
+/* ---------- optional match score against your own profile ----------
+   The profile (words and points) is read from this browser only. None is included in this site. */
+function readProfile() {
+  try {
+    const p = JSON.parse(localStorage.getItem('radar-cv-profile'));
+    return p && Array.isArray(p.topics) ? p : null;
+  } catch (e) { return null; }
+}
+
+function profileScore(job, p) {
+  const has = (pattern, text) => new RegExp(pattern, 'i').test(text);
+  const clean = text => p.ignore ? String(text || '').replace(new RegExp(p.ignore, 'ig'), ' ') : String(text || '');
+  const title = String(job.title || ''), role = title + ' . ' + (job.note || '');
+  const rest = [job.employer, job.note, job.description].map(clean).join(' . ');
+  const reasons = [], hits = [];
+  for (const [label, pattern, points] of p.topics) {          // full points in the title, half elsewhere
+    const got = has(pattern, title) ? points : has(pattern, rest) ? Math.round(points / 2) : 0;
+    if (got) hits.push([label, got]);
+  }
+  let topic = 0;
+  hits.sort((a, b) => b[1] - a[1]).forEach(([label, got]) => {
+    const add = Math.min(got, (p.topicCap || 100) - topic);
+    if (add > 0) { topic += add; reasons.push([label, add]); }
+  });
+  const level = (p.levels || []).find(rule => has(rule[1], role));      // the first level that fits
+  if (level) reasons.push([level[0], level[2]]);
+  (p.textPenalties || []).forEach(([label, pattern, points]) => {
+    if (has(pattern, title + ' . ' + (job.description || ''))) reasons.push([label, points]);
+  });
+  const employer = (p.employers || []).find(rule => has(rule[1], job.employer || ''));
+  if (employer) reasons.push([employer[0], employer[2]]);
+  const area = RadarSites.areasOf(job).map(a => (p.areas || {})[a]).filter(Boolean).sort((a, b) => b[1] - a[1])[0];
+  if (area) reasons.push(area);
+  const raw = reasons.reduce((sum, r) => sum + r[1], p.base || 0);
+  return { score: Math.max(0, Math.min(100, Math.round(raw))), reasons };
+}
+
+const myProfile = readProfile(), fits = new WeakMap();
+/* What the page shows. Nothing is written back into the saved jobs. */
+function matchOf(job) {
+  if (!myProfile) return { score: job.score == null ? null : job.score, reasons: job.reasons || [] };
+  if (!fits.has(job)) fits.set(job, profileScore(job, myProfile));
+  return fits.get(job);
+}
+
 /* ---------- only economics jobs are shown ---------- */
 const isEconJob = j => j.rules === 2 ? !!j.econ    // jobs saved under older rules: judge by what is left
   : RadarSites.isEcon(j.title, j.employer, (j.reasons || []).map(r => r[0]).join(' . '));
