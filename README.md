@@ -16,7 +16,12 @@ The Economic Misfit, FindAPhD or Bank of England careers, click it on a list to 
 shown, or on one job's page to import it with its deadline. It reads only the page you are viewing
 and makes no requests of its own. Other websites get a general reader; add dedicated ones in
 `site/sites.js`. Imported jobs are kept in your browser only: they are not uploaded, published or
-shared, and they are not scored. Use the Sources and Area buttons above the list.
+shared. Use the Sources and Area buttons above the list.
+
+## Match score
+Public jobs are scored by keywords (`profile.yaml`). Optionally, a personal profile saved only in your
+browser (localStorage `radar-cv-profile`) scores every job shown instead, including imported ones.
+It is a keyword estimate. No personal profile is part of this repository.
 
 ## Private jobs
 Jobs from other websites are saved only in the browser where they were loaded. To move them to another
