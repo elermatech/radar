@@ -15,6 +15,18 @@ class T(unittest.TestCase):
                       "PhD Studentship in Economic Studies"]:
             self.assertTrue(is_econ(title), title)
 
+    def test_econometrics_macro_and_time_series(self):
+        for title in ["Applied Econometrics Analyst", "Econometria - ricercatore", "Econometr\u00eda: investigador",
+                      "Macroeconomics Research Assistant", "Macroeconometrics Researcher", "Macro-financial Analyst",
+                      "Macro Forecaster", "Inflation Analyst", "BVAR Modeller", "DSGE Modeller", "Time Series Analyst",
+                      "PhD in Time-Series Analysis", "Quantitative Researcher - Time Series", "Nowcasting Analyst"]:
+            self.assertTrue(is_econ(title), title)
+        for title in ["InSAR Time Series Analyst", "Time Series Database Engineer", "Software Developer, time series",
+                      "Precipitation Nowcasting Scientist", "Solar Nowcasting Researcher", "Forecasting Analyst",
+                      "Excel Macro Developer"]:
+            self.assertFalse(is_econ(title), title)
+        self.assertFalse(is_econ("PhD: time series of ground motion", "Example", "satellite remote sensing"))
+
     def test_other_subjects(self):
         for title in ["Professor in Economic Geology", "Research Assistant, soil microbiomes", "Data Engineer",
                       "PhD in Behavioural Accounting", "Postdoc in socio-economic impacts of wildlife",
@@ -53,7 +65,8 @@ class T(unittest.TestCase):
 
     def test_research_assistant_is_searched(self):
         self.assertIn("research assistant economics", CFG["search"]["queries"])
-        self.assertIn("economics", CFG["search"]["queries"])
+        for q in ("economics", "econometrics", "macroeconomics", "time series"):
+            self.assertIn(q, CFG["search"]["queries"])
         a = CFG["adzuna"]
         self.assertLessEqual(len(CFG["search"]["queries"]) * len(a["areas"]), a["max_calls_per_run"])
 
