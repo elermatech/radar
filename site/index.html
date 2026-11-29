@@ -92,7 +92,7 @@ function render(){
  let r=inView.filter(j=>(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
   &&(+$('min').value===0||j.score>=+$('min').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
- const bySource=j=>!chosenSource||j.source===chosenSource;
+ const bySource=j=>!chosenSource||isFrom(j,chosenSource);
  drawSources(r.filter(inChosenArea));
  drawAreas(r.filter(bySource));
  r=r.filter(bySource).filter(inChosenArea);
@@ -110,7 +110,7 @@ function card(j){
  if(j.note)info.push(j.note);
  if(j.posted)info.push('posted '+j.posted);
  if(info.length)b.append(el('div',info.join(' · '),'mute'));
- b.append(deadlineRow(j));
+ b.append(deadlineRow(j));if(j.also)b.append(alsoRow(j));
  const t=el('div','','tags');if(j.sponsor)t.append(el('span','✓ on sponsor register','tag'));
  j.reasons.forEach(([k,p])=>t.append(el('span',k+(p>0?' +':' ')+p,'tag'+(p<0?' neg':''))));b.append(t);
  if(j.description){const d=el('details');d.append(el('summary','Excerpt'),el('p',j.description));b.append(d)}
@@ -122,7 +122,7 @@ function card(j){
 }
 function refresh(){
  const mine=imported.filter(j=>isEconJob(j)||marks[j.uid]);
- jobs=[...mine,...withoutCopies(online,mine)];render();
+ jobs=oneCopyEach([...mine,...online]);render();
 }
 function store(){try{localStorage.setItem('radar-imported',JSON.stringify(imported));return true}catch(e){return false}}
 function importHtml(html,strict){
