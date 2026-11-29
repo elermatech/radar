@@ -66,15 +66,19 @@
   /* ---------- is it about economics? Same patterns as radar/econ.py ---------- */
   const IGNORE = /(london|norwegian|stockholm) school of economics( and political science)?|university of economics( and business)?|(faculty|school) of economics\s*(and|&)\s*business|(school|faculty|college|department) of business\s*(and|&)\s*economics|home economics/ig;
   const NOT_WANTED = /\bteachers?\b|\btutors?\b|\ba[\s-]?level\b|\bsixth form\b|\bcover supervisor\b|^\W*(\w+\s*\/\s*)?economics graduates?\W*$|\bcloud economics\b|\bfinops\b|\brecruitment consultant\b/i;
-  const TITLE = /\b(economics|economists?|econometric\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs|studies|history)|macro (research|strateg\w*|analyst))\b/i;
+  const TITLE = /\b(economics|economists?|econometr\w*|(macro|micro)[\s-]?econom\w*|monetary|central bank\w*|econom[ií]a|heor|economic (research|analy\w*|policy|model\w*|consult\w*|theory|forecast\w*|advis\w*|scenarios?|affairs|studies|history)|macro[\s-]?financ\w*|macro (research\w*|strateg\w*|analyst|forecast\w*)|inflation (research\w*|analy\w*|forecast\w*|model\w*)|bvar|dsge)\b/i;
+  const METHOD = /\btime[\s-]series\b|\bnow[\s-]?cast\w*/i;          // time series, nowcasting
+  const NOT_IN_TITLE = /\b(database|developer|software|engineer\w*|weather|solar|ocean\w*|clinical|ecolog\w*|hydro\w*)\b/i;
+  const OTHER_SCIENCE = /\b(satellite|remote[\s-]sensing|insar|earth observation|hydrolog\w*|geophys\w*|geoscien\w*|astronom\w*|astrophys\w*|neuroscien\w*|neuroimag\w*|eeg|genom\w*|meteorolog\w*|precipitation|rainfall|seismi\w*|glaci\w*|biomedic\w*)\b/i;
   const ROLE = /\b(research (assistant|associate|fellow|analyst|officer|intern)|researcher|pre-?doc\w*|post-?doc\w*|doctoral|phd|analyst|forecast\w*|modell?er|quantitative)\b/i;
-  const EVIDENCE = /\b(econometric\w*|(macro|micro)[\s-]?econom\w*|monetary (policy|economics|analysis|union|transmission)|central bank\w*|economists?|(department|school|faculty|institute|centre|center) (of|for) economics?|economic (research|analy\w*|consult\w*|policy|model\w*|theory|forecast\w*)|economics (research|team|department|consult\w*|project))\b/i;
+  const EVIDENCE = /\b(econometr\w*|(macro|micro)[\s-]?econom\w*|monetary (policy|economics|analysis|union|transmission)|central bank\w*|economists?|(department|school|faculty|institute|centre|center) (of|for) economics?|economic (research|analy\w*|consult\w*|policy|model\w*|theory|forecast\w*)|economics (research|team|department|consult\w*|project))\b/i;
   const FIRM = /\beconomics\b|\beconomic (research|consult\w*)\b/i;
   function isEcon(title, employer, text) {
     if (NOT_WANTED.test(title || '')) return false;
     let parts = [title, employer, text].map(s => String(s || '').replace(IGNORE, ' '));
     if (/economist/i.test(parts[1])) parts = parts.map(s => s.replace(/economist/ig, ' '));   // the company
     if (TITLE.test(parts[0])) return true;
+    if (METHOD.test(parts[0]) && !NOT_IN_TITLE.test(parts[0]) && !OTHER_SCIENCE.test(parts.join(' . '))) return true;
     return ROLE.test(parts[0]) && (EVIDENCE.test(parts[1] + ' . ' + parts[2]) || FIRM.test(parts[1]));
   }
 
