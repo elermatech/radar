@@ -74,7 +74,7 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <p class="mute" id="sourcehelp">Loaded automatically: Adzuna and The Economic Misfit. Jobs from other websites are private: you only see them in the browser where they were loaded.</p>
 <div class="mute" id="count"></div><div id="list"></div>
 <footer class="mute"><p id="status"></p>
-<p>Only economics jobs are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are based on keywords.</p>
+<p>Only economics jobs are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are keyword estimates. If a personal profile is saved in this browser, every job is scored against it; no profile is part of this website.</p>
 <p>“On sponsor register” means the employer name matches a Skilled Worker licence holder. It does not guarantee this role is sponsored. No label does not mean the employer cannot sponsor.</p>
 <p>Also check: <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a></p></footer>
 </main><script src="import.js"></script><script src="sites.js"></script><script src="extras.js"></script><script>
@@ -89,15 +89,15 @@ const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
 function render(){
  const q=$('q').value.toLowerCase(),v=$('view').value;
  const inView=jobs.filter(j=>(marks[j.uid]||'open')===v&&(v!=='open'||isEconJob(j)));
- let r=inView.filter(j=>(!q||[j.title,j.employer,j.location,j.description,...j.reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
-  &&(+$('min').value===0||j.score>=+$('min').value)
+ let r=inView.filter(j=>(!q||[j.title,j.employer,j.location,j.description,...matchOf(j).reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
+  &&(+$('min').value===0||matchOf(j).score>=+$('min').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
  const bySource=j=>!chosenSource||isFrom(j,chosenSource);
  drawSources(r.filter(inChosenArea));
  drawAreas(r.filter(bySource));
  r=r.filter(bySource).filter(inChosenArea);
  const s=$('sort').value;
- r.sort((a,b)=>s==='score'?(b.score??101)-(a.score??101):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(due(a)||'9999').localeCompare(due(b)||'9999'));
+ r.sort((a,b)=>s==='score'?(matchOf(b).score??-1)-(matchOf(a).score??-1)||String(due(a)||'9999').localeCompare(due(b)||'9999'):s==='new'?String(b.posted||b.first_seen).localeCompare(a.posted||a.first_seen):String(due(a)||'9999').localeCompare(due(b)||'9999'));
  $('count').textContent=r.length+' jobs';$('list').replaceChildren(...(r.length?r.map(card):[emptyNote(inView)]));
 }
 function card(j){
@@ -112,13 +112,13 @@ function card(j){
  if(info.length)b.append(el('div',info.join(' · '),'mute'));
  b.append(deadlineRow(j));if(j.also)b.append(alsoRow(j));
  const t=el('div','','tags');if(j.sponsor)t.append(el('span','✓ on sponsor register','tag'));
- j.reasons.forEach(([k,p])=>t.append(el('span',k+(p>0?' +':' ')+p,'tag'+(p<0?' neg':''))));b.append(t);
+ const m=matchOf(j);m.reasons.forEach(([k,p])=>t.append(el('span',k+(p>0?' +':' ')+p,'tag'+(p<0?' neg':''))));b.append(t);
  if(j.description){const d=el('details');d.append(el('summary','Excerpt'),el('p',j.description));b.append(d)}
  if(j.source==='Adzuna'){const z=el('a','Jobs by Adzuna','adz');z.href='https://www.adzuna.co.uk';b.append(z)}
  const acts=el('div','','actions');
  [['saved','Save'],['applied','Applied'],['hidden','Dismiss']].forEach(([k,n])=>{const x=el('button',n);x.setAttribute('aria-pressed',marks[j.uid]===k);
   x.onclick=()=>{marks[j.uid]===k?delete marks[j.uid]:marks[j.uid]=k;try{localStorage.setItem('radar-marks',JSON.stringify(marks))}catch(e){}render()};acts.append(x)});
- b.append(acts);const sc=el('div',j.score==null?'–':String(j.score),'score');if(j.score==null)sc.title='Imported by you: not scored';a.append(sc,b);return a;
+ b.append(acts);const sc=el('div',m.score==null?'–':String(m.score),'score');sc.title=myProfile?'Keyword estimate against the profile saved in this browser':m.score==null?'Imported by you: not scored':'';a.append(sc,b);return a;
 }
 function refresh(){
  const mine=imported.filter(j=>isEconJob(j)||marks[j.uid]);
