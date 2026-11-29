@@ -7,10 +7,10 @@ search:
     - economist
     - econometrician
     - monetary policy
-    - macroeconomic research
-    - research analyst economics
+    - macroeconomics
+    - econometrics
+    - time series
     - economic modelling
-    - policy analyst economics
     - economic consultant
   locations: [London]      # used by the optional Reed source only
   radius_miles: 15
