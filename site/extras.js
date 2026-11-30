@@ -324,6 +324,12 @@ const SOURCES = [
 const AUTOMATIC = ['Adzuna', 'The Economic Misfit'];
 const AREA_CHOICES = [['', 'All'], ['london', 'London'], ['uk', 'Rest of England / UK'], ['europe', 'Europe']];
 const AREA_GROUPS = { london: ['london'], uk: ['england', 'uk-other'], europe: ['europe'] };
+/* Open jobs are only shown for the UK and the rest of Europe. A job whose place cannot be identified stays visible. */
+const IN_EUROPE = Object.values(AREA_GROUPS).flat(), OUTSIDE_EUROPE = ['northam', 'apac', 'latam', 'mea'];
+const inEurope = job => {
+  const areas = RadarSites.areasOf(job);
+  return areas.some(a => IN_EUROPE.includes(a)) || !areas.some(a => OUTSIDE_EUROPE.includes(a));
+};
 let chosenSource = '', chosenArea = '';
 try { chosenArea = localStorage.getItem('radar-area') || ''; } catch (e) {}
 if (!AREA_GROUPS[chosenArea]) chosenArea = '';
