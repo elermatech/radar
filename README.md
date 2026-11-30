@@ -37,6 +37,10 @@ tutoring are left out; university posts stay. "A degree in economics or similar"
 names such as "London School of Economics" do not count. The patterns are in `radar/econ.py` and
 `site/sites.js`. The one exception: a job you import from its own page was picked by you, so it is added.
 
+The Open list only shows jobs in the UK and the rest of Europe, whatever the source. Jobs identified as
+being elsewhere are hidden, not deleted, and a job whose place cannot be identified stays visible.
+Jobs you saved, marked as applied or dismissed stay in those lists.
+
 ## Keys
 Online: add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` as repository secrets
 (Settings > Secrets and variables > Actions). On your computer: put them in `.env`.
