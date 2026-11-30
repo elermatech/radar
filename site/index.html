@@ -74,7 +74,7 @@ footer{margin-top:24px}.import{background:var(--card);border:1px solid var(--lin
 <p class="mute" id="sourcehelp">Loaded automatically: Adzuna and The Economic Misfit. Jobs from other websites are private: you only see them in the browser where they were loaded.</p>
 <div class="mute" id="count"></div><div id="list"></div>
 <footer class="mute"><p id="status"></p>
-<p>Only economics jobs are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are keyword estimates. If a personal profile is saved in this browser, every job is scored against it; no profile is part of this website.</p>
+<p>Only economics jobs in the UK and the rest of Europe are shown. Public job data from <a href="https://www.adzuna.co.uk">Adzuna</a> (UK only) and the job feed of <a href="https://theeconomicmisfit.com/econjobboard/">The Economic Misfit</a>. Jobs from other websites appear only if you import them. Always check the original advert. Match scores are keyword estimates. If a personal profile is saved in this browser, every job is scored against it; no profile is part of this website.</p>
 <p>“On sponsor register” means the employer name matches a Skilled Worker licence holder. It does not guarantee this role is sponsored. No label does not mean the employer cannot sponsor.</p>
 <p>Also check: <a href="https://www.civilservicejobs.service.gov.uk">Civil Service Jobs</a></p></footer>
 </main><script src="import.js"></script><script src="sites.js"></script><script src="extras.js"></script><script>
@@ -88,7 +88,7 @@ const days=d=>(Date.now()-new Date(d))/864e5;
 const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
 function render(){
  const q=$('q').value.toLowerCase(),v=$('view').value;
- const inView=jobs.filter(j=>(marks[j.uid]||'open')===v&&(v!=='open'||isEconJob(j)));
+ const inView=jobs.filter(j=>(marks[j.uid]||'open')===v&&(v!=='open'||(isEconJob(j)&&inEurope(j))));
  let r=inView.filter(j=>(!q||[j.title,j.employer,j.location,j.description,...matchOf(j).reasons.map(x=>x[0])].join(' ').toLowerCase().includes(q))
   &&(+$('min').value===0||matchOf(j).score>=+$('min').value)
   &&(!$('fresh').checked||days(j.first_seen)<=7)&&(!$('sponsor').checked||j.sponsor));
