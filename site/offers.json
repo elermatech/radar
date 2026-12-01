@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30T07:52+00:00",
+ "updated": "2026-12-01T08:42+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (743)",
-  "RSS": "ok (8)"
+  "Adzuna": "ok (746)",
+  "RSS": "ok (7)"
  },
  "jobs": [
   {
@@ -137,7 +137,7 @@
    "title": "Junior Economist, Economics & Statistics Section",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=fJko0ZLs8RGGwIMxEhHRyQ&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=8lNk-GLt8RGBPoOlGBIHnQ&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
    "description": "",
    "salary_min": 33600,
    "salary_max": 36000,
@@ -316,7 +316,7 @@
    "title": "Economist",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=Av2Z1ZLs8RGPKfIUkWfQjg&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=opGp_GLt8RGlprGvHeWHMQ&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
    "description": "",
    "salary_min": 42000,
    "salary_max": 48000,
@@ -377,6 +377,37 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5983821892",
+   "title": "US Macroeconomist",
+   "employer": "Weekday",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5983821892?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 104000,
+   "salary_max": 208000,
+   "salary_estimated": false,
+   "posted": "2026-12-01",
+   "deadline": null,
+   "score": 58,
+   "reasons": [
+    [
+     "macroeconom",
+     28
+    ],
+    [
+     "monetary policy",
+     18
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-01",
+   "deadline_from_text": false,
+   "nation": null,
    "econ": true,
    "rules": 2
   },
@@ -452,11 +483,46 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5983280528",
+   "title": "Economics and Data Adviser",
+   "employer": "ADS Group Ltd",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5983280528?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 35000,
+   "salary_max": 40000,
+   "salary_estimated": false,
+   "posted": "2026-11-30",
+   "deadline": null,
+   "score": 52,
+   "reasons": [
+    [
+     "economics",
+     20
+    ],
+    [
+     "economist",
+     14
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5961482598",
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=Av2Z1ZLs8RGPKfIUkWfQjg&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=opGp_GLt8RGlprGvHeWHMQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -557,7 +623,7 @@
    "title": "US Analyst – Firmwide Economic Scenarios",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=fJko0ZLs8RGGwIMxEhHRyQ&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=8lNk-GLt8RGBPoOlGBIHnQ&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -627,7 +693,7 @@
    "title": "Economist (Belfast)",
    "employer": "VANRATH",
    "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/details/5960718286?utm_medium=api&utm_source=2096b4bb",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=brsGE2Pt8RGzzqgrIGaAdw&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
    "description": "",
    "salary_min": 55000,
    "salary_max": 55000,
@@ -822,6 +888,37 @@
    ],
    "sponsor": null,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5953049010",
+   "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
+   "employer": "Eka Finance",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953049010?se=6KnMB2Pt8RGtEdVuvcHfTA&utm_medium=api&utm_source=2096b4bb&v=E4D05C05EEDFC0D63026FADAA04BB6FABD430A76",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-04",
+   "deadline": null,
+   "score": 40,
+   "reasons": [
+    [
+     "macro research",
+     24
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-01",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1085,6 +1182,37 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5971707153",
+   "title": "Examiner - International GCSE - Economics (2017 specification) - Fully Remote",
+   "employer": "Pearson PLC",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971707153?se=8lNk-GLt8RGBPoOlGBIHnQ&utm_medium=api&utm_source=2096b4bb&v=8D7F0A109259885D62327CA2A0F384AB0BEF6ED6",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-19",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "economics",
+     20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5969193373",
    "title": "Postdoctoral Researcher/Research Economist AI & Robotics",
    "employer": "Ellison Institute of Technology",
@@ -1304,37 +1432,6 @@
    ],
    "sponsor": true,
    "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5980922195",
-   "title": "Marketing Analyst",
-   "employer": "Harnham - Data & Analytics Recruitment",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5980922195?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 50000,
-   "salary_max": 65000,
-   "salary_estimated": false,
-   "posted": "2026-11-27",
-   "deadline": null,
-   "score": 30,
-   "reasons": [
-    [
-     "econometric",
-     16
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-30",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1704,6 +1801,41 @@
    ],
    "sponsor": true,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5975377707",
+   "title": "Economist Manager",
+   "employer": "KPMG",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5975377707?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-22",
+   "deadline": null,
+   "score": 20,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "manager",
+     -20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
