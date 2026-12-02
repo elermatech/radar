@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-01T18:36+00:00",
+ "updated": "2026-12-02T08:44+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (747)",
+  "Adzuna": "ok (746)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -12,7 +12,7 @@
    "title": "Freelance Economist (macroeconomic policy)",
    "employer": "Anonymous",
    "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=TlfwE7bt8RGzzqgrIGaAdw&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -137,7 +137,7 @@
    "title": "Junior Economist, Economics & Statistics Section",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=kIF3-LXt8RGC_K_-S1ZdVw&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
    "description": "",
    "salary_min": 33600,
    "salary_max": 36000,
@@ -316,7 +316,7 @@
    "title": "Economist",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=8LDK_LXt8RGVI7wpHwHQFw&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
    "description": "",
    "salary_min": 42000,
    "salary_max": 48000,
@@ -522,7 +522,7 @@
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=8LDK_LXt8RGVI7wpHwHQFw&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -546,6 +546,37 @@
    ],
    "sponsor": null,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5985781482",
+   "title": "Econometrician",
+   "employer": "Centrica",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5985781482?se=CE8xeCzu8RGRPekY9WNoyQ&utm_medium=api&utm_source=2096b4bb&v=72815831EE3D54774DF858AA97ECE152BD1A6917",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-02",
+   "deadline": null,
+   "score": 50,
+   "reasons": [
+    [
+     "econometric",
+     32
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-02",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -623,7 +654,7 @@
    "title": "US Analyst – Firmwide Economic Scenarios",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=kIF3-LXt8RGC_K_-S1ZdVw&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=Url5cSzu8RGtEdVuvcHfTA&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -693,7 +724,7 @@
    "title": "Economist (Belfast)",
    "employer": "VANRATH",
    "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=TlfwE7bt8RGzzqgrIGaAdw&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
    "description": "",
    "salary_min": 55000,
    "salary_max": 55000,
@@ -852,6 +883,37 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5984930020",
+   "title": "Graduate Strategy and Regulation - Economist",
+   "employer": "Severn Trent Water",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5984930020?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 0,
+   "salary_max": 609,
+   "salary_estimated": false,
+   "posted": "2026-12-01",
+   "deadline": null,
+   "score": 42,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "graduate",
+     6
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-02",
+   "deadline_from_text": false,
+   "nation": null,
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5980857623",
    "title": "Senior Economist",
    "employer": "PF Global",
@@ -899,7 +961,7 @@
    "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
    "employer": "Eka Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953049010?se=mPxhCLbt8RGVI7wpHwHQFw&utm_medium=api&utm_source=2096b4bb&v=E4D05C05EEDFC0D63026FADAA04BB6FABD430A76",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953049010?se=LE4AgSzu8RGtEdVuvcHfTA&utm_medium=api&utm_source=2096b4bb&v=E4D05C05EEDFC0D63026FADAA04BB6FABD430A76",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1035,7 +1097,7 @@
    "title": "Associate Economist 2",
    "employer": "Hackajob Ltd",
    "location": "Edinburgh City Centre, Edinburgh",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=TlfwE7bt8RGzzqgrIGaAdw&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1408,45 +1470,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5931872436",
-   "title": "Senior Financial Economist (Experienced)",
-   "employer": "Fideres",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5931872436?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 75000,
-   "salary_max": 120000,
-   "salary_estimated": false,
-   "posted": "2026-10-17",
-   "deadline": null,
-   "score": 30,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "senior",
-     -20
-    ],
-    [
-     "economic analysis",
-     8
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5978574437",
    "title": "Consultant, Economics",
    "employer": "FTI Consulting",
@@ -1632,6 +1655,37 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5976223175",
+   "title": "Global HEOR Expert (UK)",
+   "employer": "UCB",
+   "location": "Slough, Berkshire",
+   "url": "https://www.adzuna.co.uk/jobs/details/5976223175?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-23",
+   "deadline": null,
+   "score": 22,
+   "reasons": [
+    [
+     "economics",
+     10
+    ],
+    [
+     "health economic",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-11-30",
+   "deadline_from_text": false,
+   "nation": "South East England",
    "econ": true,
    "rules": 2
   },
