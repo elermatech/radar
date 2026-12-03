@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T08:44+00:00",
+ "updated": "2026-12-03T08:50+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (746)",
+  "Adzuna": "ok (743)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -12,7 +12,7 @@
    "title": "Freelance Economist (macroeconomic policy)",
    "employer": "Anonymous",
    "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=nk6ejPbu8RGXsqKoX1vctA&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -137,7 +137,7 @@
    "title": "Junior Economist, Economics & Statistics Section",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=BsCncvbu8RGpAZXEVQMH6g&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
    "description": "",
    "salary_min": 33600,
    "salary_max": 36000,
@@ -242,41 +242,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5933119765",
-   "title": "Consultant Health Economist / Data Scientist",
-   "employer": "Initiate",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5933119765?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-18",
-   "deadline": null,
-   "score": 58,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "economics",
-     10
-    ],
-    [
-     "health economic",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": null,
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5960371925",
    "title": "Economist",
    "employer": "Cameron Clarke Associates",
@@ -316,7 +281,7 @@
    "title": "Economist",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=SOHMdvbu8RGXsqKoX1vctA&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
    "description": "",
    "salary_min": 42000,
    "salary_max": 48000,
@@ -483,46 +448,11 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5983280528",
-   "title": "Economics and Data Adviser",
-   "employer": "ADS Group Ltd",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5983280528?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 35000,
-   "salary_max": 40000,
-   "salary_estimated": false,
-   "posted": "2026-11-30",
-   "deadline": null,
-   "score": 52,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "economist",
-     14
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-12-01",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5961482598",
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=JPLJdSzu8RGTPshBeuvjLQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=SOHMdvbu8RGXsqKoX1vctA&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -557,7 +487,7 @@
    "title": "Econometrician",
    "employer": "Centrica",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5985781482?se=CE8xeCzu8RGRPekY9WNoyQ&utm_medium=api&utm_source=2096b4bb&v=72815831EE3D54774DF858AA97ECE152BD1A6917",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5985781482?se=hpwwefbu8RGpAZXEVQMH6g&utm_medium=api&utm_source=2096b4bb&v=72815831EE3D54774DF858AA97ECE152BD1A6917",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -654,7 +584,7 @@
    "title": "US Analyst – Firmwide Economic Scenarios",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=Url5cSzu8RGtEdVuvcHfTA&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=BsCncvbu8RGpAZXEVQMH6g&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -724,7 +654,7 @@
    "title": "Economist (Belfast)",
    "employer": "VANRATH",
    "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=nk6ejPbu8RGXsqKoX1vctA&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
    "description": "",
    "salary_min": 55000,
    "salary_max": 55000,
@@ -848,41 +778,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5933122809",
-   "title": "AVP/Sovereign Research Analyst",
-   "employer": "AllianceBernstein LP",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5933122809?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-18",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "macroeconom",
-     14
-    ],
-    [
-     "research analyst",
-     12
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-30",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5984930020",
    "title": "Graduate Strategy and Regulation - Economist",
    "employer": "Severn Trent Water",
@@ -890,7 +785,7 @@
    "url": "https://www.adzuna.co.uk/jobs/details/5984930020?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": 0,
-   "salary_max": 609,
+   "salary_max": 61,
    "salary_estimated": false,
    "posted": "2026-12-01",
    "deadline": null,
@@ -957,16 +852,16 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5953049010",
+   "uid": "adzuna:5986328149",
    "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
    "employer": "Eka Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5953049010?se=LE4AgSzu8RGtEdVuvcHfTA&utm_medium=api&utm_source=2096b4bb&v=E4D05C05EEDFC0D63026FADAA04BB6FABD430A76",
+   "url": "https://www.adzuna.co.uk/jobs/details/5986328149?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": null,
    "salary_max": null,
    "salary_estimated": true,
-   "posted": "2026-11-04",
+   "posted": "2026-12-02",
    "deadline": null,
    "score": 40,
    "reasons": [
@@ -981,76 +876,6 @@
    ],
    "sponsor": null,
    "first_seen": "2026-12-01",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5933115880",
-   "title": "2026/27 Research Analyst - International Arbitration - London",
-   "employer": "The Brattle Group",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5933115880?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-18",
-   "deadline": null,
-   "score": 38,
-   "reasons": [
-    [
-     "research analyst",
-     12
-    ],
-    [
-     "economic consult",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5933125461",
-   "title": "2027 Research Analyst - International Arbitration - London",
-   "employer": "The Brattle Group",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5933125461?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-18",
-   "deadline": null,
-   "score": 38,
-   "reasons": [
-    [
-     "research analyst",
-     12
-    ],
-    [
-     "economic consult",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1097,7 +922,7 @@
    "title": "Associate Economist 2",
    "employer": "Hackajob Ltd",
    "location": "Edinburgh City Centre, Edinburgh",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=gNpQjCzu8RGmp-RlV4Co-g&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=nk6ejPbu8RGXsqKoX1vctA&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1237,6 +1062,37 @@
    ],
    "sponsor": null,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5971707153",
+   "title": "Examiner - International GCSE - Economics (2017 specification) - Fully Remote",
+   "employer": "Pearson PLC",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971707153?se=BsCncvbu8RGpAZXEVQMH6g&utm_medium=api&utm_source=2096b4bb&v=8D7F0A109259885D62327CA2A0F384AB0BEF6ED6",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-19",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "economics",
+     20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1463,6 +1319,37 @@
    ],
    "sponsor": true,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5980922195",
+   "title": "Marketing Analyst",
+   "employer": "Harnham - Data & Analytics Recruitment",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980922195?se=ard7f_bu8RG4a62oOMSizQ&utm_medium=api&utm_source=2096b4bb&v=C16875ABB82F7B1AD4E96DDDAAAFD2A6FC49DC5C",
+   "description": "",
+   "salary_min": 50000,
+   "salary_max": 65000,
+   "salary_estimated": false,
+   "posted": "2026-11-27",
+   "deadline": null,
+   "score": 30,
+   "reasons": [
+    [
+     "econometric",
+     16
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-11-30",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1765,6 +1652,33 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5986041959",
+   "title": "Associate Health Economic Modeller",
+   "employer": "Thermo Fisher Scientific",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5986041959?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-02",
+   "deadline": null,
+   "score": 20,
+   "reasons": [
+    [
+     "health economic",
+     16
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-03",
+   "deadline_from_text": false,
+   "nation": null,
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5955437722",
    "title": "Competition Economist - Senior Vice President",
    "employer": "AlixPartners",
@@ -1828,6 +1742,41 @@
    ],
    "sponsor": true,
    "first_seen": "2026-12-01",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5985986146",
+   "title": "Senior Data Scientist (Economist)",
+   "employer": "Deliveroo",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5985986146?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-02",
+   "deadline": null,
+   "score": 20,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "senior",
+     -20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-03",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
