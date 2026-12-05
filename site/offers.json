@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04T07:42+00:00",
+ "updated": "2026-12-05T07:31+00:00",
  "demo": false,
  "sources": {
   "Adzuna": "ok (747)",
-  "RSS": "ok (7)"
+  "RSS": "error: no feed responded (0 fetched)"
  },
  "jobs": [
   {
@@ -12,7 +12,7 @@
    "title": "Freelance Economist (macroeconomic policy)",
    "employer": "Anonymous",
    "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=vn1XPLbv8RGBP5l9WD4GDA&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=4p-0qH3w8RGY4okLTBGrZA&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -137,7 +137,7 @@
    "title": "Junior Economist, Economics & Statistics Section",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=fOk0Ibbv8RGWNuw6zNybcw&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5959221222?se=kBdAjn3w8RGIcuhQ5mYYug&utm_medium=api&utm_source=2096b4bb&v=C476D23640C5DFBABA490145DC7EC44CE87D860A",
    "description": "",
    "salary_min": 33600,
    "salary_max": 36000,
@@ -281,7 +281,7 @@
    "title": "Economist",
    "employer": "International Coffee Organisation",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=Hqp9Jbbv8RG51uW_LYUcsg&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960462755?se=qtuUkn3w8RGU6tOc0o34Tw&utm_medium=api&utm_source=2096b4bb&v=75CAB68752888CCC8A51DCC9052E14E1C74AC988",
    "description": "",
    "salary_min": 42000,
    "salary_max": 48000,
@@ -487,7 +487,7 @@
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=Hqp9Jbbv8RG51uW_LYUcsg&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=qtuUkn3w8RGU6tOc0o34Tw&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -619,7 +619,7 @@
    "title": "US Analyst – Firmwide Economic Scenarios",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=fOk0Ibbv8RGWNuw6zNybcw&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5937629513?se=kBdAjn3w8RGIcuhQ5mYYug&utm_medium=api&utm_source=2096b4bb&v=5D56287F614AE21C5FA0BB2DAB1F94CD7F1E24BB",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -658,7 +658,7 @@
    "title": "Economist (Belfast)",
    "employer": "VANRATH",
    "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=vn1XPLbv8RGBP5l9WD4GDA&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=4p-0qH3w8RGY4okLTBGrZA&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
    "description": "",
    "salary_min": 55000,
    "salary_max": 55000,
@@ -949,46 +949,11 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5978555289",
-   "title": "Analyst",
-   "employer": "OMPHDMUK PHD Media Limited",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5978555289?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-25",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "econometric",
-     16
-    ],
-    [
-     "London",
-     8
-    ],
-    [
-     "python",
-     4
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-30",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5964253068",
    "title": "Associate Economist 2",
    "employer": "Hackajob Ltd",
    "location": "Edinburgh City Centre, Edinburgh",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=vn1XPLbv8RGBP5l9WD4GDA&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=4p-0qH3w8RGY4okLTBGrZA&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1128,6 +1093,37 @@
    ],
    "sponsor": null,
    "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5971707153",
+   "title": "Examiner - International GCSE - Economics (2017 specification) - Fully Remote",
+   "employer": "Pearson PLC",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971707153?se=kBdAjn3w8RGIcuhQ5mYYug&utm_medium=api&utm_source=2096b4bb&v=8D7F0A109259885D62327CA2A0F384AB0BEF6ED6",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-19",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "economics",
+     20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1365,7 +1361,7 @@
    "title": "Marketing Analyst",
    "employer": "Harnham - Data & Analytics Recruitment",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980922195?se=wAWfLrbv8RG1Id7tNleVaA&utm_medium=api&utm_source=2096b4bb&v=C16875ABB82F7B1AD4E96DDDAAAFD2A6FC49DC5C",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980922195?se=xhBKm33w8RGY4okLTBGrZA&utm_medium=api&utm_source=2096b4bb&v=C16875ABB82F7B1AD4E96DDDAAAFD2A6FC49DC5C",
    "description": "",
    "salary_min": 50000,
    "salary_max": 65000,
@@ -1535,45 +1531,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5935576159",
-   "title": "Planning and Economics Senior Analyst",
-   "employer": "Assala Energy",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5935576159?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-10-20",
-   "deadline": null,
-   "score": 22,
-   "reasons": [
-    [
-     "economics",
-     20
-    ],
-    [
-     "senior",
-     -20
-    ],
-    [
-     "forecasting",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5978571122",
    "title": "Senior Financial Economist",
    "employer": "Fideres",
@@ -1664,41 +1621,6 @@
    ],
    "sponsor": true,
    "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
-   "uid": "adzuna:5975377707",
-   "title": "Economist Manager",
-   "employer": "KPMG",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5975377707?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-22",
-   "deadline": null,
-   "score": 20,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "manager",
-     -20
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-12-01",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
