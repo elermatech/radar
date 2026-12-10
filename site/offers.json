@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-09T08:07+00:00",
+ "updated": "2026-12-10T08:16+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (744)",
+  "Adzuna": "ok (745)",
   "RSS": "error: no feed responded (0 fetched)"
  },
  "jobs": [
@@ -12,7 +12,7 @@
    "title": "Freelance Economist (macroeconomic policy)",
    "employer": "Anonymous",
    "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=bNPvbqfz8RG9r78eJTxDJQ&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=fGPM6nH08RGlIsxci8HGXA&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -417,7 +417,7 @@
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=vA-TSafz8RG9r78eJTxDJQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=8jwQ1XH08RGlIsxci8HGXA&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -592,7 +592,7 @@
    "title": "Economist (Belfast)",
    "employer": "VANRATH",
    "location": "Belfast, Northern Ireland",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=bNPvbqfz8RG9r78eJTxDJQ&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5960718286?se=fGPM6nH08RGlIsxci8HGXA&utm_medium=api&utm_source=2096b4bb&v=7CCDF5F20C2446C784C44F9CD2715346040CAF75",
    "description": "",
    "salary_min": 55000,
    "salary_max": 55000,
@@ -918,7 +918,7 @@
    "title": "Associate Economist 2",
    "employer": "Hackajob Ltd",
    "location": "Edinburgh City Centre, Edinburgh",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=bNPvbqfz8RG9r78eJTxDJQ&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=fGPM6nH08RGlIsxci8HGXA&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1065,6 +1065,37 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5971707153",
+   "title": "Examiner - International GCSE - Economics (2017 specification) - Fully Remote",
+   "employer": "Pearson PLC",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971707153?se=zMIe0HH08RGYOchdOZFRcQ&utm_medium=api&utm_source=2096b4bb&v=8D7F0A109259885D62327CA2A0F384AB0BEF6ED6",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-19",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "economics",
+     20
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-01",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5994250115",
    "title": "Health Economist & Operations Specialist",
    "employer": "Nuffield Health",
@@ -1112,6 +1143,33 @@
    ],
    "sponsor": null,
    "first_seen": "2026-12-09",
+   "deadline_from_text": false,
+   "nation": null,
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5996283010",
+   "title": "Post Doctoral Research Associate in Agent-Based Climate Macroeconomics",
+   "employer": "University of Oxford",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/5996283010?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 0,
+   "salary_max": 556,
+   "salary_estimated": false,
+   "posted": "2026-12-09",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "macroeconom",
+     28
+    ]
+   ],
+   "sponsor": true,
+   "first_seen": "2026-12-10",
    "deadline_from_text": false,
    "nation": null,
    "econ": true,
@@ -1224,16 +1282,16 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5995054134",
+   "uid": "adzuna:5996289837",
    "title": "Lead Economist and Policy Specialist",
-   "employer": "Rail Safety and Standards Board",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5995054134?se=vA-TSafz8RG9r78eJTxDJQ&utm_medium=api&utm_source=2096b4bb&v=CC93F0AA944B31FBAA07FB17E83EDE61D68D4C31",
+   "employer": "Rail Safety and Standards Board Limited",
+   "location": "Fenchurch St, Central London",
+   "url": "https://www.adzuna.co.uk/jobs/details/5996289837?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": null,
    "salary_max": null,
    "salary_estimated": true,
-   "posted": "2026-12-08",
+   "posted": "2026-12-09",
    "deadline": null,
    "score": 32,
    "reasons": [
@@ -1407,6 +1465,33 @@
   },
   {
    "source": "Adzuna",
+   "uid": "adzuna:5974908851",
+   "title": "Economics and Casemaking Consultant",
+   "employer": "Arup",
+   "location": "Leeds, West Yorkshire",
+   "url": "https://www.adzuna.co.uk/jobs/details/5974908851?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-22",
+   "deadline": null,
+   "score": 25,
+   "reasons": [
+    [
+     "economics",
+     20
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-11-28",
+   "deadline_from_text": false,
+   "nation": "Yorkshire And The Humber",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
    "uid": "adzuna:5982242468",
    "title": "Merchant Economics Analyst",
    "employer": "Bask Health",
@@ -1429,6 +1514,37 @@
    "first_seen": "2026-11-29",
    "deadline_from_text": false,
    "nation": null,
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5995848468",
+   "title": "Public Sector Group – Sovereign Advisory Analyst, London",
+   "employer": "JPMorganChase",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5995848468?se=3gRW23H08RG9wYjSH_GiZw&utm_medium=api&utm_source=2096b4bb&v=48ACCB305717B7903101271AF63AC2F30D4F998F",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-09",
+   "deadline": null,
+   "score": 25,
+   "reasons": [
+    [
+     "central bank",
+     12
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-10",
+   "deadline_from_text": false,
+   "nation": "London",
    "econ": true,
    "rules": 2
   },
@@ -1491,6 +1607,37 @@
    "first_seen": "2026-11-28",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:5976223175",
+   "title": "Global HEOR Expert (UK)",
+   "employer": "UCB",
+   "location": "Slough, Berkshire",
+   "url": "https://www.adzuna.co.uk/jobs/details/5976223175?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-11-23",
+   "deadline": null,
+   "score": 22,
+   "reasons": [
+    [
+     "economics",
+     10
+    ],
+    [
+     "health economic",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-11-30",
+   "deadline_from_text": false,
+   "nation": "South East England",
    "econ": true,
    "rules": 2
   },
