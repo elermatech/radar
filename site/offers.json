@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-15T08:14+00:00",
+ "updated": "2026-12-16T07:13+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (743)",
+  "Adzuna": "ok (742)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -12,7 +12,7 @@
    "title": "Freelance Economist (macroeconomic policy)",
    "employer": "Anonymous",
    "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=BP5haV_48RGxuf4yQIvuvw&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5971516645?se=EOg0LyD58RGqHfzX757Zeg&utm_medium=api&utm_source=2096b4bb&v=58C18E40656496F8289CC35D2A79EA5B4BE9B7E2",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -417,7 +417,7 @@
    "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
    "employer": "Goldman Sachs",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=ylToUl_48RGRCLGCtuk_Sw&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=GiwRGSD58RGrS93gvSyYNQ&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -483,7 +483,7 @@
    "title": "Econometrician- MMM",
    "employer": "Randstad Digital",
    "location": "South East London, London",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5965490480?se=WDBZVV_48RG6D96C5TkZQA&utm_medium=api&utm_source=2096b4bb&v=66B68568B8660A88DD5B3EC9571E197CD8EB50B1",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5965490480?se=5KN3GyD58RG5bK-i6wAoLA&utm_medium=api&utm_source=2096b4bb&v=66B68568B8660A88DD5B3EC9571E197CD8EB50B1",
    "description": "",
    "salary_min": 95992,
    "salary_max": 109928,
@@ -879,7 +879,7 @@
    "title": "Associate Economist 2",
    "employer": "Hackajob Ltd",
    "location": "Edinburgh City Centre, Edinburgh",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=BP5haV_48RGxuf4yQIvuvw&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5964253068?se=EOg0LyD58RGqHfzX757Zeg&utm_medium=api&utm_source=2096b4bb&v=DC6CE92626668CA6A3C1854AD1EFCD9976ED1385",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1267,7 +1267,7 @@
    "title": "Marketing Analyst",
    "employer": "Harnham - Data & Analytics Recruitment",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980922195?se=Gue7W1_48RGntdqJDXaF0A&utm_medium=api&utm_source=2096b4bb&v=C16875ABB82F7B1AD4E96DDDAAAFD2A6FC49DC5C",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5980922195?se=ktjFISD58RG6ebvulzZbUg&utm_medium=api&utm_source=2096b4bb&v=C16875ABB82F7B1AD4E96DDDAAAFD2A6FC49DC5C",
    "description": "",
    "salary_min": 50000,
    "salary_max": 65000,
@@ -1287,6 +1287,45 @@
    ],
    "sponsor": null,
    "first_seen": "2026-11-30",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6004998036",
+   "title": "Lead Economist and Policy Advisor",
+   "employer": "Carrington West",
+   "location": "Central London, London",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/6004998036?se=GiwRGSD58RGrS93gvSyYNQ&utm_medium=api&utm_source=2096b4bb&v=5C6F605DE8217779A4D1CCF197E2272A9491ABD9",
+   "description": "",
+   "salary_min": 60000,
+   "salary_max": 67000,
+   "salary_estimated": false,
+   "posted": "2026-12-15",
+   "deadline": null,
+   "score": 28,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "lead",
+     -20
+    ],
+    [
+     "London",
+     8
+    ],
+    [
+     "public policy",
+     6
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-16",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -1325,7 +1364,7 @@
    "title": "Public Sector Group – Sovereign Advisory Analyst, London",
    "employer": "JPMorganChase",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5995848468?se=SptrWV_48RGysoTlENAUfA&utm_medium=api&utm_source=2096b4bb&v=48ACCB305717B7903101271AF63AC2F30D4F998F",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5995848468?se=iBJ1HyD58RGqHfzX757Zeg&utm_medium=api&utm_source=2096b4bb&v=48ACCB305717B7903101271AF63AC2F30D4F998F",
    "description": "",
    "salary_min": null,
    "salary_max": null,
