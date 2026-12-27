@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T07:12+00:00",
+ "updated": "2026-12-27T07:11+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (735)",
+  "Adzuna": "ok (734)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -491,41 +491,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5961482598",
-   "title": "Global Investment Research, Global Macro Research, Interest Rates Strategy, London, Associate",
-   "employer": "Goldman Sachs",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5961482598?se=WtbMj_sA8hG3sJb2X6SaYg&utm_medium=api&utm_source=2096b4bb&v=6919AC29144CE76872506EA93D1039C36876FC18",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-11",
-   "deadline": null,
-   "score": 52,
-   "reasons": [
-    [
-     "macro research",
-     24
-    ],
-    [
-     "interest rate",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:6011337965",
    "title": "Research Scientist, Time Series Foundation Models",
    "employer": "Nixtla",
@@ -705,7 +670,7 @@
    "title": "Macro Research Analyst / Assistant Portfolio Manager – FX & Multi-Strategy – London",
    "employer": "Octavius Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=WtbMj_sA8hG3sJb2X6SaYg&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=pBvpjcQB8hGVybjwoAwMYw&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -737,6 +702,37 @@
    ],
    "sponsor": null,
    "first_seen": "2026-12-09",
+   "deadline_from_text": false,
+   "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6021702563",
+   "title": "Economist",
+   "employer": "Octopus Energy Group",
+   "location": "London, UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/6021702563?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-26",
+   "deadline": null,
+   "score": 45,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "London",
+     8
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-27",
    "deadline_from_text": false,
    "nation": "London",
    "econ": true,
@@ -934,42 +930,11 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:6021042104",
-   "title": "Graduate Strategy and Regulation - Economist",
-   "employer": "Severn Trent Water",
-   "location": "UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/6021042104?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 0,
-   "salary_max": 5,
-   "salary_estimated": false,
-   "posted": "2026-12-25",
-   "deadline": null,
-   "score": 42,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "graduate",
-     6
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-12-02",
-   "deadline_from_text": false,
-   "nation": null,
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5986328149",
    "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
    "employer": "Eka Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=Sk2mmvsA8hGddLK-XsgJ_g&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=3NBpmMQB8hGVybjwoAwMYw&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1096,6 +1061,33 @@
    "first_seen": "2026-12-25",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6021044181",
+   "title": "Deputy Chief Economist Retail Markets",
+   "employer": "FCA",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/6021044181?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 0,
+   "salary_max": 5,
+   "salary_estimated": false,
+   "posted": "2026-12-25",
+   "deadline": null,
+   "score": 35,
+   "reasons": [
+    [
+     "economist",
+     28
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-27",
+   "deadline_from_text": false,
+   "nation": null,
    "econ": true,
    "rules": 2
   },
@@ -1314,49 +1306,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5961463704",
-   "title": "Senior Research Scientist, Health Economic Modelling",
-   "employer": "Precision Medicine Group",
-   "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/details/5961463704?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": null,
-   "salary_max": null,
-   "salary_estimated": true,
-   "posted": "2026-11-11",
-   "deadline": null,
-   "score": 35,
-   "reasons": [
-    [
-     "senior",
-     -20
-    ],
-    [
-     "health economic",
-     16
-    ],
-    [
-     "economist",
-     14
-    ],
-    [
-     "economics",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": null,
-   "first_seen": "2026-11-28",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:5996289837",
    "title": "Lead Economist and Policy Specialist",
    "employer": "Rail Safety and Standards Board Limited",
@@ -1461,6 +1410,41 @@
    "first_seen": "2026-12-17",
    "deadline_from_text": false,
    "nation": "North West England",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6021940235",
+   "title": "Senior Economist, REMA",
+   "employer": "FINRA",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/6021940235?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": null,
+   "salary_max": null,
+   "salary_estimated": true,
+   "posted": "2026-12-26",
+   "deadline": null,
+   "score": 30,
+   "reasons": [
+    [
+     "economist",
+     28
+    ],
+    [
+     "senior",
+     -20
+    ],
+    [
+     "econometric",
+     16
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-27",
+   "deadline_from_text": false,
+   "nation": null,
    "econ": true,
    "rules": 2
   },
