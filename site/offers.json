@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-28T07:43+00:00",
+ "updated": "2026-12-29T07:35+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (734)",
+  "Adzuna": "ok (730)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -635,7 +635,7 @@
    "title": "Macro Research Analyst / Assistant Portfolio Manager – FX & Multi-Strategy – London",
    "employer": "Octavius Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=ZAOzKpIC8hGZYdK6z4Ms1g&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=BsFWNloD8hGLVdSsIL7_IQ&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -899,7 +899,7 @@
    "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
    "employer": "Eka Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=ws6uN5IC8hGZYdK6z4Ms1g&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=eBGJQVoD8hGEXpWrT2D8pA&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -1038,7 +1038,7 @@
    "url": "https://www.adzuna.co.uk/jobs/details/6021044181?utm_medium=api&utm_source=2096b4bb",
    "description": "",
    "salary_min": 0,
-   "salary_max": 62,
+   "salary_max": 5902,
    "salary_estimated": false,
    "posted": "2026-12-25",
    "deadline": null,
@@ -1418,6 +1418,33 @@
    "first_seen": "2026-12-16",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6023517826",
+   "title": "Economics Research Consultant, Empirical Economics",
+   "employer": "Prointegrate",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/6023517826?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 166400,
+   "salary_max": 197600,
+   "salary_estimated": false,
+   "posted": "2026-12-28",
+   "deadline": null,
+   "score": 25,
+   "reasons": [
+    [
+     "economics",
+     20
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-29",
+   "deadline_from_text": false,
+   "nation": null,
    "econ": true,
    "rules": 2
   },
