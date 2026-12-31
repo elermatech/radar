@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T14:23+00:00",
+ "updated": "2026-12-31T14:36+00:00",
  "demo": false,
  "sources": {
-  "Adzuna": "ok (728)",
+  "Adzuna": "ok (732)",
   "RSS": "ok (7)"
  },
  "jobs": [
@@ -254,41 +254,6 @@
   },
   {
    "source": "Adzuna",
-   "uid": "adzuna:5994590476",
-   "title": "Assistant Economist",
-   "employer": "Office of Rail and Road",
-   "location": "Canary Wharf, East London",
-   "url": "https://www.adzuna.co.uk/jobs/details/5994590476?utm_medium=api&utm_source=2096b4bb",
-   "description": "",
-   "salary_min": 33954,
-   "salary_max": 41397,
-   "salary_estimated": false,
-   "posted": "2026-12-08",
-   "deadline": null,
-   "score": 58,
-   "reasons": [
-    [
-     "economist",
-     28
-    ],
-    [
-     "economics",
-     10
-    ],
-    [
-     "London",
-     8
-    ]
-   ],
-   "sponsor": true,
-   "first_seen": "2026-12-09",
-   "deadline_from_text": false,
-   "nation": "London",
-   "econ": true,
-   "rules": 2
-  },
-  {
-   "source": "Adzuna",
    "uid": "adzuna:6005181472",
    "title": "Remote US Macroeconomist",
    "employer": "24 Mag",
@@ -416,6 +381,41 @@
    "first_seen": "2026-12-04",
    "deadline_from_text": false,
    "nation": "London",
+   "econ": true,
+   "rules": 2
+  },
+  {
+   "source": "Adzuna",
+   "uid": "adzuna:6022838989",
+   "title": "Research Assistant",
+   "employer": "01A Federal Reserve Bank of Boston",
+   "location": "UK",
+   "url": "https://www.adzuna.co.uk/jobs/details/6022838989?utm_medium=api&utm_source=2096b4bb",
+   "description": "",
+   "salary_min": 59300,
+   "salary_max": 67000,
+   "salary_estimated": false,
+   "posted": "2026-12-27",
+   "deadline": null,
+   "score": 55,
+   "reasons": [
+    [
+     "research assistant",
+     20
+    ],
+    [
+     "economist",
+     14
+    ],
+    [
+     "economics",
+     10
+    ]
+   ],
+   "sponsor": null,
+   "first_seen": "2026-12-31",
+   "deadline_from_text": false,
+   "nation": null,
    "econ": true,
    "rules": 2
   },
@@ -600,7 +600,7 @@
    "title": "Macro Research Analyst / Assistant Portfolio Manager – FX & Multi-Strategy – London",
    "employer": "Octavius Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=IHYbd1wE8hGNgcpXESgjaQ&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5994486266?se=2IIhaCcF8hGqxv1Fnqpjbw&utm_medium=api&utm_source=2096b4bb&v=FAFC0DAE323BF142B01BA42790149D04C8D98508",
    "description": "",
    "salary_min": null,
    "salary_max": null,
@@ -903,7 +903,7 @@
    "title": "Quant Pod Hiring Multiple Macro Researchers / Paris / London -$ Base Sign On",
    "employer": "Eka Finance",
    "location": "London, UK",
-   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=YnHigVwE8hG_nIcej0iPVg&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
+   "url": "https://www.adzuna.co.uk/jobs/land/ad/5986328149?se=Yq5RcycF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=2096b4bb&v=F44E496F06ABA3EA773E7C4831A5CF07FFD0E68E",
    "description": "",
    "salary_min": null,
    "salary_max": null,
